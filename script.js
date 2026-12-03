@@ -1,761 +1,584 @@
-:root {
-  --bg-color: #f8fafc;
-  --card-bg: #ffffff;
-  --text-main: #0f172a;
-  --text-sub: #475569;
-  --accent: #0284c7;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  background-color: var(--bg-color);
-  color: var(--text-main);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  margin: 0;
-  padding: 0 20px 60px;
-  line-height: 1.6;
-}
-
-header {
-  position: relative;
-  text-align: center;
-  padding: 60px 0 40px;
-  overflow: hidden;
-}
-
-.header-layout,
-.top-nav-btn {
-  position: relative;
-  z-index: 2;
-}
-
-.top-nav-btn {
-  position: absolute;
-  top: 24px;
-  right: 24px;
-  background-color: #ffffff;
-  color: #0284c7;
-  border: 1px solid #bae6fd;
-  padding: 10px 18px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: bold;
-  text-decoration: none;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-  transition: all 0.2s ease;
-  z-index: 10;
-}
-
-.top-nav-btn:hover {
-  background-color: #0284c7;
-  color: #ffffff;
-  transform: translateY(-2px);
-}
-
-.globe-bg {
-  position: absolute;
-  top: -10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 380px;
-  height: 380px;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.72;
-}
-
-.globe-sphere {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #bae6fd 0%, #38bdf8 48%, #0284c7 88%, #0369a1 100%);
-  box-shadow:
-    inset -30px -30px 60px rgba(3, 105, 161, 0.45),
-    inset 15px 15px 35px rgba(255, 255, 255, 0.65),
-    0 12px 45px rgba(2, 132, 199, 0.25);
-  position: relative;
-  overflow: hidden;
-}
-
-.globe-continents {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 200%;
-  height: 100%;
-  animation: continentRotate 16s linear infinite;
-}
-
-.globe-sphere::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background-image:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0px, rgba(255, 255, 255, 0.25) 1px, transparent 1px, transparent 42px),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.2) 0px, rgba(255, 255, 255, 0.2) 1px, transparent 1px, transparent 42px);
-}
-
-.globe-orbit {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 480px;
-  height: 160px;
-  margin-top: -80px;
-  margin-left: -240px;
-  border: 2px dashed rgba(2, 132, 199, 0.55);
-  border-radius: 50%;
-  transform: rotate(-15deg);
-}
-
-.orbit-plane {
-  position: absolute;
-  top: -14px;
-  left: 50%;
-  font-size: 24px;
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
-  animation: planeFly 7s linear infinite;
-}
-
-@keyframes continentRotate {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-@keyframes planeFly {
-  0% { transform: translateX(-220px) translateY(35px) scale(0.85); opacity: 0.5; }
-  50% { transform: translateX(0px) translateY(-10px) scale(1.2); opacity: 1; }
-  100% { transform: translateX(220px) translateY(35px) scale(0.85); opacity: 0.5; }
-}
-
-.header-layout {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 240px minmax(0, 560px) 240px;
-  align-items: center;
-  justify-content: center;
-  gap: 28px;
-}
-
-.side-panel {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 18px;
-  padding: 20px 18px;
-  text-align: left;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-}
-
-.side-badge {
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 0.12em;
-  color: #0284c7;
-  margin-bottom: 8px;
-}
-
-.side-panel h3 {
-  margin: 0 0 14px;
-  font-size: 16px;
-  color: #0f172a;
-  border-bottom: 1px solid #e2e8f0;
-  padding-bottom: 10px;
-}
-
-.side-stat {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 10px;
-  font-size: 12px;
-}
-
-.side-stat span {
-  color: #64748b;
-  font-size: 11px;
-}
-
-.side-stat strong {
-  color: #1e293b;
-  font-size: 13px;
-}
-
-.side-pick-item {
-  background-color: #f1f5f9;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 10px 12px;
-  margin-bottom: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.pick-tag {
-  font-size: 11px;
-  color: #0284c7;
-  font-weight: bold;
-}
-
-.side-pick-item strong {
-  font-size: 13px;
-  color: #1e293b;
-  line-height: 1.4;
-}
-
-.side-more-btn {
-  display: block;
-  text-align: center;
-  margin-top: 12px;
-  padding: 8px;
-  border-radius: 10px;
-  background-color: #e0f2fe;
-  color: #0284c7;
-  border: 1px solid #bae6fd;
-  font-size: 12px;
-  font-weight: bold;
-  text-decoration: none;
-  transition: all 0.2s ease;
-}
-
-.side-more-btn:hover {
-  background-color: #0284c7;
-  color: #ffffff;
-}
-
-.subtitle {
-  color: #0284c7;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 0.2em;
-  margin: 0 0 8px;
-}
-
-header h1 {
-  font-size: 32px;
-  margin: 0 0 12px;
-  color: #0f172a;
-}
-
-.description {
-  color: #475569;
-  font-size: 14px;
-  max-width: 500px;
-  margin: 0 auto 30px;
-}
-
-.route-planner {
-  max-width: 540px;
-  margin: 0 auto 14px;
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-}
-
-.route-inputs {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.route-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background-color: #f1f5f9;
-  padding: 8px 12px;
-  border-radius: 10px;
-  border: 1px solid #cbd5e1;
-}
-
-.route-row:focus-within {
-  border-color: #0284c7;
-  background-color: #ffffff;
-}
-
-.badge {
-  font-size: 11px;
-  font-weight: bold;
-  padding: 3px 8px;
-  border-radius: 6px;
-  white-space: nowrap;
-}
-
-.badge.dep {
-  background-color: #0284c7;
-  color: #ffffff;
-}
-
-.badge.arr {
-  background-color: #e11d48;
-  color: #ffffff;
-}
-
-.route-row input {
-  width: 100%;
-  background: transparent;
-  border: none;
-  color: #0f172a;
-  font-size: 14px;
-  outline: none;
-}
-
-.swap-btn {
-  background-color: #f1f5f9;
-  color: #0284c7;
-  border: 1px solid #cbd5e1;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  font-size: 18px;
-  cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.2s ease;
-}
-
-.swap-btn:hover {
-  background-color: #0284c7;
-  color: #ffffff;
-  transform: rotate(180deg);
-}
-
-.route-result {
-  max-width: 540px;
-  margin: 0 auto 28px;
-  background: linear-gradient(135deg, #f0f9ff, #ffffff);
-  border: 1px solid #bae6fd;
-  border-radius: 14px;
-  padding: 14px 20px;
-  text-align: left;
-  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.06);
-}
-
-.route-result-header {
-  font-size: 13px;
-  color: #475569;
-  margin-bottom: 4px;
-}
-
-.route-result-price {
-  font-size: 20px;
-  font-weight: bold;
-  color: #0284c7;
-  margin: 2px 0;
-}
-
-.route-result-detail {
-  font-size: 12px;
-  color: #334155;
-}
-
-.history-wrapper {
-  max-width: 540px;
-  margin: -18px auto 24px;
-  text-align: right;
-  position: relative;
-}
-
-.history-toggle-btn {
-  background-color: #ffffff;
-  color: #475569;
-  border: 1px solid #cbd5e1;
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-size: 12px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.history-toggle-btn:hover {
-  border-color: #0284c7;
-  color: #0284c7;
-}
-
-.history-box {
-  display: none;
-  margin-top: 8px;
-  padding: 12px;
-  background-color: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-radius: 12px;
-  flex-direction: column;
-  gap: 6px;
-  text-align: left;
-  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
-}
-
-.history-box.open {
-  display: flex;
-}
-
-.history-chip {
-  width: 100%;
-  text-align: left;
-  background-color: #f1f5f9;
-  color: #0f172a;
-  border: 1px solid #cbd5e1;
-  padding: 8px 12px;
-  border-radius: 8px;
-  font-size: 12px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.history-chip:hover {
-  border-color: #0284c7;
-  color: #0284c7;
-  background-color: #f0f9ff;
-}
-
-.history-clear {
-  background: transparent;
-  border: none;
-  color: #64748b;
-  font-size: 11px;
-  cursor: pointer;
-  align-self: flex-end;
-  margin-top: 4px;
-  text-decoration: underline;
-}
-.search-box {
-  max-width: 500px;
-  margin: 0 auto 14px;
-}
-
-.search-box input {
-  width: 100%;
-  padding: 14px 20px;
-  border-radius: 999px;
-  border: 1px solid #cbd5e1;
-  background-color: #ffffff;
-  color: #0f172a;
-  font-size: 14px;
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.search-box input:focus {
-  border-color: #0284c7;
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
-}
-
-.count-text {
-  color: #0284c7;
-  font-size: 13px;
-  font-weight: bold;
-  margin: 0 0 20px;
-}
-
-.filter-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-}
-
-.filter-btn {
-  background-color: #ffffff;
-  color: #475569;
-  border: 1px solid #cbd5e1;
-  padding: 8px 18px;
-  border-radius: 999px;
-  font-size: 13px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.filter-btn:hover {
-  border-color: #0284c7;
-  color: #0284c7;
-}
-
-.filter-btn.active {
-  background-color: #0284c7;
-  color: #ffffff;
-  font-weight: bold;
-  border-color: #0284c7;
-}
-
-.flag-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 24px;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-.flag-card {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 16px;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-.flag-card:hover {
-  transform: translateY(-6px);
-  border-color: #0284c7;
-  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1);
-}
-
-.flag-card .flag-box {
-  width: 100%;
-  height: 140px;
-  border-radius: 8px;
-  overflow: hidden;
-  display: block;
-  background-color: #f1f5f9 !important;
-}
-
-.flag-card .flag-box svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.flag-card-info {
-  padding-top: 14px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-}
-
-.flag-card h2 {
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.3;
-  color: #0f172a;
-}
-
-.region-tag {
-  font-size: 11px;
-  background-color: #f1f5f9;
-  color: #0284c7;
-  font-weight: bold;
-  padding: 3px 8px;
-  border-radius: 6px;
-}
-
-/* 詳細ポップアップ（モーダル） */
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(5px);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease;
-  z-index: 1000;
-}
-
-.modal-overlay.open {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.modal-content {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 20px;
-  max-width: 540px;
-  width: 100%;
-  max-height: 90vh;
-  overflow-y: auto;
-  position: relative;
-  transform: scale(0.95);
-  transition: transform 0.25s ease;
-  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
-}
-
-.modal-overlay.open .modal-content {
-  transform: scale(1);
-}
-
-.close-btn {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  background: rgba(15, 23, 42, 0.7);
-  color: #ffffff;
-  border: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  font-size: 22px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 5;
-}
-
-.modal-content .modal-flag-box {
-  width: 100%;
-  height: 200px;
-  overflow: hidden;
-  display: block;
-  background-color: #f1f5f9 !important;
-}
-
-.modal-content .modal-flag-box > div {
-  background-color: #f1f5f9 !important;
-}
-
-.modal-body {
-  padding: 24px;
-}
-
-.modal-region {
-  color: #0284c7;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.modal-body h2 {
-  margin: 4px 0;
-  font-size: 26px;
-  color: #0f172a;
-}
-
-.modal-capital {
-  color: #475569;
-  font-size: 14px;
-  margin: 0 0 18px;
-}
-
-.modal-photo-box {
-  margin: 0 0 18px;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid #cbd5e1;
-  background-color: #f1f5f9;
-}
-
-.modal-photo-box img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.3s ease;
-}
-
-.modal-photo-box:hover img {
-  transform: scale(1.03);
-}
-
-.modal-photo-caption {
-  display: block;
-  padding: 8px 12px;
-  font-size: 11px;
-  color: #475569;
-  background-color: #f8fafc;
-  border-top: 1px solid #e2e8f0;
-}
-
-.info-box {
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
-  padding: 16px;
-  border-radius: 12px;
-  margin-bottom: 14px;
-}
-
-.info-box h3 {
-  margin: 0 0 6px;
-  font-size: 14px;
-  color: #0284c7;
-}
-
-.info-box p {
-  margin: 0;
-  font-size: 14px;
-  color: #1e293b;
-}
-
-.travel-box {
-  border: 1px solid #7dd3fc;
-  background: linear-gradient(145deg, #f0f9ff, #e0f2fe);
-}
-
-.travel-box h3 {
-  color: #0369a1;
-}
-
-.travel-cost {
-  font-size: 17px !important;
-  font-weight: bold;
-  color: #0284c7 !important;
-  margin-bottom: 4px !important;
-}
-
-.travel-time {
-  font-size: 12px !important;
-  color: #334155 !important;
-}
-
-.country-guide-card {
-  background-color: #ffffff !important;
-  border-color: #e2e8f0 !important;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06) !important;
-}
-
-.guide-section {
-  background-color: #f8fafc !important;
-  border-color: #e2e8f0 !important;
-}
-
-.guide-tagline {
-  background-color: #f1f5f9 !important;
-  border-color: #cbd5e1 !important;
-  color: #334155 !important;
-}
-
-.guide-item-title {
-  color: #0f172a !important;
-}
-
-.back-nav-btn {
-  background-color: #ffffff !important;
-  border-color: #cbd5e1 !important;
-  color: #0f172a !important;
-}
-
-.dest-banner {
-  background: #f0f9ff !important;
-  border-color: #bae6fd !important;
-  color: #0f172a !important;
-}
-
-@media (max-width: 1100px) {
-  .header-layout {
-    grid-template-columns: 1fr;
+const countriesData = [
+  { code: "JP", flag: "🇯🇵", name: "日本", region: "アジア", capital: "東京", origin: "白地は神聖・純潔を、赤い丸は太陽と博愛・活力を表しています。", trivia: "縦横比は法律で「2:3」と決められており、世界で最も古い歴史を持つ国旗デザインのひとつです。" },
+  { code: "KR", flag: "🇰🇷", name: "韓国", region: "アジア", capital: "ソウル", origin: "白地は平和、中央の太極は陰陽の調和、四隅の八卦は天・地・水・火を表しています。", trivia: "四隅の黒い線の組み合わせは季節や方角など深い東洋哲学の意味を持っています。" },
+  { code: "KP", flag: "🇰🇵", name: "北朝鮮", region: "アジア", capital: "平壌（ピョンヤン）", origin: "赤は革命の伝統、青は平和への願い、白は純潔と単一民族を表し、赤い星は社会主義を象徴しています。", trivia: "1948年の建国時に制定されたデザインです。" },
+  { code: "CN", flag: "🇨🇳", name: "中国", region: "アジア", capital: "北京", origin: "赤は革命、大きな星は共産党、4つの小さな星は労働者・農民・知識人・愛国資本家を表しています。", trivia: "「五星紅旗」と呼ばれ、1949年の建国時に一般公募から選ばれたデザインです。" },
+  { code: "TW", flag: "🇹🇼", name: "台湾", region: "アジア", capital: "台北", origin: "青は自由と正義、白は平等と博愛、赤は犠牲と団結を表しています。", trivia: "太陽の12本の光線は、1日の12の刻と1年の12カ月を象徴しています。" },
+  { code: "TH", flag: "🇹🇭", name: "タイ", region: "アジア", capital: "バンコク", origin: "赤は国家と国民、白は宗教（仏教）、濃い青は国王を表し、三大柱の団結を象徴しています。", trivia: "1917年に連合国との連帯を示すため現在の3色旗に変更されました。" },
+  { code: "VN", flag: "🇻🇳", name: "ベトナム", region: "アジア", capital: "ハノイ", origin: "赤は革命の情熱、黄色い星の5つの角は士・農・工・商・兵の団結を表しています。", trivia: "「金星紅旗」と呼ばれ、1945年の独立宣言時に掲げられました。" },
+  { code: "PH", flag: "🇵🇭", name: "フィリピン", region: "アジア", capital: "マニラ", origin: "青は平和、赤は勇気、白の三角形は平等、太陽の8本の光線は独立革命を起こした8州を表しています。", trivia: "世界で唯一「戦争状態になると上下を逆さまにして掲げる」ルールがある国旗です。" },
+  { code: "ID", flag: "🇮🇩", name: "インドネシア", region: "アジア", capital: "ヌサンタラ", origin: "上の赤は勇気と情熱を、下の白は純潔と誠実さを表しています。", trivia: "モナコ公国の国旗と同じ赤白の二色旗ですが、縦横の比率だけがわずかに異なります。" },
+  { code: "MY", flag: "🇲🇾", name: "マレーシア", region: "アジア", capital: "クアラルンプール", origin: "14本の縞は13の州と連邦直轄区、三日月と星は国教のイスラム教を表しています。", trivia: "イギリス東インド会社の旗をベースにデザインされたためアメリカの星条旗に似ています。" },
+  { code: "SG", flag: "🇸🇬", name: "シンガポール", region: "アジア", capital: "シンガポール", origin: "赤は平等と友愛、白は純潔、三日月は若い国家の成長、5つの星は民主・平和・進歩・正義・平等を象徴しています。", trivia: "中国系に縁起の良い赤とマレー系に神聖な三日月の両方を取り入れています。" },
+  { code: "IN", flag: "🇮🇳", name: "インド", region: "アジア", capital: "ニューデリー", origin: "オレンジは勇気、白は平和、緑は信仰、中央のチャクラ（法輪）は絶え間ない進歩を表しています。", trivia: "公式の国旗は「カーディ」と呼ばれる手紡ぎの綿布で作らなければならないと定められています。" },
+  { code: "NP", flag: "🇳🇵", name: "ネパール", region: "アジア", capital: "カトマンズ", origin: "2つの三角形はヒマラヤ山脈と二大宗教、月と太陽は国家の永遠の繁栄を表しています。", trivia: "世界で唯一「四角形ではない」国旗で、憲法に幾何学的な作図方法が数式で書かれています。" },
+  { code: "SA", flag: "🇸🇦", name: "サウジアラビア", region: "アジア", capital: "リヤド", origin: "イスラム教の聖なる緑地に、信仰告白の言葉と正義を表す剣が描かれています。", trivia: "文字が裏返しにならないよう表裏2枚の布を縫い合わせて作られ、半旗にすることも禁止されています。" },
+  { code: "TR", flag: "🇹🇷", name: "トルコ", region: "アジア", capital: "アンカラ", origin: "赤はオスマン帝国からの伝統色、白い三日月と星はイスラム世界と繁栄の象徴です。", trivia: "戦場の血の海に夜空の三日月と金星が映り込んだ光景がデザインの由来という伝説があります。" },
+  { code: "FR", flag: "🇫🇷", name: "フランス", region: "ヨーロッパ", capital: "パリ", origin: "青は自由、白は平等、赤は博愛というフランス革命の理念を象徴するトリコロールです。", trivia: "風になびいた時に視覚的に均等に見えるよう、3色の幅がわずかに調整されていた時期があります。" },
+  { code: "DE", flag: "🇩🇪", name: "ドイツ", region: "ヨーロッパ", capital: "ベルリン", origin: "19世紀のナポレオン戦争で戦った義勇軍の制服（黒の上着・赤い袖口・金ボタン）が由来です。", trivia: "公式には「黒・赤・黄」ではなく「黒・赤・金（ゴールド）」と定義されています。" },
+  { code: "IT", flag: "🇮🇹", name: "イタリア", region: "ヨーロッパ", capital: "ローマ", origin: "緑は国土と希望、白はアルプスの雪と信仰、赤は愛国者の血と情熱を表しています。", trivia: "1797年にナポレオンがイタリア遠征の際にフランスの三色旗を参考にデザインしたのがルーツです。" },
+  { code: "GB", flag: "🇬🇧", name: "イギリス", region: "ヨーロッパ", capital: "ロンドン", origin: "イングランド・スコットランド・アイルランドの3つの守護聖人の十字架を組み合わせて作られています。", trivia: "「ユニオンジャック」の愛称で親しまれ、実はよく見ると斜めの赤線が上下非対称になっています。" },
+  { code: "ES", flag: "🇪🇸", name: "スペイン", region: "ヨーロッパ", capital: "マドリード", origin: "赤と黄色の配色は、かつてのスペイン王国を構成した地方の紋章の色に由来しています。", trivia: "遠くの海からでも味方の船と一目で判別できるよう、視認性の高い赤と黄色が選ばれました。" },
+  { code: "SE", flag: "🇸🇪", name: "スウェーデン", region: "ヨーロッパ", capital: "ストックホルム", origin: "青は澄んだ空と湖、黄色は太陽と豊かな実りを表すスカンディナヴィア十字です。", trivia: "12世紀に国王が青空に輝く金色の十字架を見たという伝説が由来とされています。" },
+  { code: "CH", flag: "🇨🇭", name: "スイス", region: "ヨーロッパ", capital: "ベルン", origin: "赤地に白い十字はキリスト教の象徴であり、中世から自由と独立の旗印として使われてきました。", trivia: "世界で2つしかない「正方形（1:1）」の国旗です。赤十字のマークはこれを反転させて作られました。" },
+  { code: "FI", flag: "🇫🇮", name: "フィンランド", region: "ヨーロッパ", capital: "ヘルシンキ", origin: "白地は純白の雪を、青い十字は無数の湖と澄んだ空を表しています。", trivia: "1917年の独立時に公募で選ばれました。世界幸福度ランキング常連国の象徴です。" },
+  { code: "XK", flag: "🇽🇰", name: "コソボ", region: "ヨーロッパ", capital: "プリシュティナ", origin: "青地にコソボの国土のシルエット（金色）と、国内の6つの主要民族を表す6つの白い星が描かれています。", trivia: "キプロスに次いで、世界で2番目に「自国の地図」をそのまま国旗に取り入れた国です。" },
+  { code: "US", flag: "🇺🇸", name: "アメリカ", region: "アメリカ", capital: "ワシントンD.C.", origin: "13本の縞は独立当時の13州、左上の星は現在の50の州を表しています。", trivia: "新しい州が増えるたびに星の数が増える仕組みで、50個になったのは1960年です。" },
+  { code: "CA", flag: "🇨🇦", name: "カナダ", region: "アメリカ", capital: "オタワ", origin: "左右の赤は太平洋と大西洋、中央のサトウカエデは豊かな自然と団結を表しています。", trivia: "カエデの葉の先端は11個あり、風洞実験で一番綺麗に見える形に設計されました。" },
+  { code: "BR", flag: "🇧🇷", name: "ブラジル", region: "アメリカ", capital: "ブラジリア", origin: "緑は森林、黄色は鉱物資源、中央の青い円は共和国成立時のリオデジャネイロの夜空です。", trivia: "27個の星は州を表しており、新しい州ができると星の数も増えます。" },
+  { code: "AR", flag: "🇦🇷", name: "アルゼンチン", region: "アメリカ", capital: "ブエノスアイレス", origin: "水色は空と川、白は雪、中央の太陽は独立の象徴「五月の太陽」を表しています。", trivia: "1810年の独立運動の日に厚い雲を破って太陽が顔を出した出来事が由来です。" },
+  { code: "GL", flag: "🇬🇱", name: "グリーンランド", region: "アメリカ", capital: "ヌーク", origin: "白は氷河と万年雪、赤は太陽を表し、中央の円は氷原から昇る太陽（または沈む太陽）を表現しています。", trivia: "北欧の自治領でありながら、スカンディナヴィア十字ではなく太陽の円を用いた独自のデザインです。" },
+  { code: "KE", flag: "🇰🇪", name: "ケニア", region: "アフリカ・オセアニア", capital: "ナイロビ", origin: "黒は国民、赤は血、緑は自然、白は平和、中央はマサイ族の盾と槍です。", trivia: "中央の盾と槍は「自由を守る決意」の象徴で、汎アフリカ色が使われています。" },
+  { code: "ZA", flag: "🇿🇦", name: "南アフリカ", region: "アフリカ・オセアニア", capital: "プレトリア", origin: "緑のY字は多様な人種や文化が合流して未来へ進む道（虹の国）を表しています。", trivia: "1994年にわずか1週間ほどでデザインされ、世界で最も色数が多い国旗の1つ（6色）です。" },
+  { code: "AU", flag: "🇦🇺", name: "オーストラリア", region: "アフリカ・オセアニア", capital: "キャンベラ", origin: "ユニオンジャックはイギリスとのつながり、右の星は南十字星を表しています。", trivia: "左下の大きな星は7つの角を持ち、6つの州と特別地域を象徴しています。" },
+  { code: "PW", flag: "🇵🇼", name: "パラオ", region: "アフリカ・オセアニア", capital: "ネゲルムッド", origin: "水色は太平洋の海、黄色い円は平和と愛の象徴である「満月」を表しています。", trivia: "かつて日本が統治していた時代に親しまれた日の丸を参考にデザインされました。" },
+  { code: "CK", flag: "🇨🇰", name: "クック諸島", region: "アフリカ・オセアニア", capital: "アバルア", origin: "ユニオンジャックはニュージーランドとの自由連合関係を、15個の星の輪はクック諸島を構成する15の島々を表しています。", trivia: "15の島が円を描くように平等に並んでいるのが特徴です。" },
+  { code: "NU", flag: "🇳🇺", name: "ニウエ", region: "アフリカ・オセアニア", capital: "アロフィ", origin: "黄色はニウエの温かい太陽とニュージーランドとの友情を表し、ユニオンジャックの中に5つの星が配置されています。", trivia: "イギリスのユニオンジャックの中に星が描き込まれている非常に珍しいデザインです。" },
+  { code: "AF", flag: "🇦🇫", name: "アフガニスタン", region: "アジア", capital: "カブール", origin: "黒・赤・緑の伝統色や信仰告白の言葉など、歴史と宗教を象徴する意匠が使われてきました。", trivia: "20世紀以降、世界で最も頻繁に国旗のデザインが変更された国のひとつです。" },
+  { code: "AE", flag: "🇦🇪", name: "アラブ首長国連邦", region: "アジア", capital: "アブダビ", origin: "赤・緑・白・黒の汎アラブ色が使われ、勇気・希望・平和・団結を象徴しています。", trivia: "1971年の連邦結成時の公募で、当時19歳の青年がデザインした作品が選ばれました。" },
+  { code: "AM", flag: "🇦🇲", name: "アルメニア", region: "アジア", capital: "エレバン", origin: "赤はアルメニア高原と自由への闘い、青は平和な空、オレンジは国民の勤勉さと創造性を表しています。", trivia: "「イェラグイン（三色旗）」と呼ばれ、詩人や作曲家にも愛された配色です。" },
+  { code: "AZ", flag: "🇦🇿", name: "アゼルバイジャン", region: "アジア", capital: "バクー", origin: "青はテュルク系民族、赤は近代化と進歩、緑はイスラム文明を表し、中央に三日月と八芒星があります。", trivia: "八芒星の8つの角は、テュルク系民族の8つの支族を象徴しています。" },
+  { code: "YE", flag: "🇾🇪", name: "イエメン", region: "アジア", capital: "サヌア", origin: "赤は革命と団結、白は明るい未来への希望、黒は過去の暗い時代を表しています。", trivia: "1990年に北イエメンと南イエメンが統一された際に制定されました。" },
+  { code: "IL", flag: "🇮🇱", name: "イスラエル", region: "アジア", capital: "エルサレム", origin: "2本の青い帯はユダヤ教の祈りの肩掛け（タリット）、中央の六芒星はダビデの星を表しています。", trivia: "1897年のシオニスト会議で考案され、1948年の建国時に正式採用されました。" },
+  { code: "IQ", flag: "🇮🇶", name: "イラク", region: "アジア", capital: "バグダッド", origin: "赤・白・黒の汎アラブ色に、緑の文字で「アッラーフ・アクバル（神は偉大なり）」と書かれています。", trivia: "アラビア文字の書体は、イラク発祥の伝統的な「クーフィー体」が使われています。" },
+  { code: "IR", flag: "🇮🇷", name: "イラン", region: "アジア", capital: "テヘラン", origin: "緑はイスラム教と自然、白は平和、赤は勇気を表し、中央に神をかたどった国章があります。", trivia: "色の境界線にはアラビア文字で「神は偉大なり」と22回描かれています。" },
+  { code: "UZ", flag: "🇺🇿", name: "ウズベキスタン", region: "アジア", capital: "タシケント", origin: "青は空と水、白は平和、緑は自然、赤い線は生命力を表し、12個の星は12の州を象徴しています。", trivia: "12の星はウズベキスタンの伝統的な暦（12カ月）や黄道十二宮にも由来しています。" },
+  { code: "OM", flag: "🇴🇲", name: "オマーン", region: "アジア", capital: "マスカット", origin: "白は平和と繁栄、緑は豊かな自然、赤は外敵との戦いを表し、左上に国章があります。", trivia: "国章にはオマーンの伝統的な短剣「ハンジャル」と2本の交差した剣が描かれています。" },
+  { code: "KZ", flag: "🇰🇿", name: "カザフスタン", region: "アジア", capital: "アスタナ", origin: "空色は遊牧民の自由な空、中央には32本の光線を持つ太陽と大空を舞うイヌワシが描かれています。", trivia: "左端にはカザフスタンの伝統的な絨毯の文様が縦に配置されています。" },
+  { code: "QA", flag: "🇶🇦", name: "カタール", region: "アジア", capital: "ドーハ", origin: "白は平和、えんじ色（マルーン）は過去の戦争で流された血を表しています。", trivia: "世界の国旗で最も横長（縦横比 11:28）で、ギザギザの数は9つあります。" },
+  { code: "KH", flag: "🇰🇭", name: "カンボジア", region: "アジア", capital: "プノンペン", origin: "青は王室、赤は国家、中央には世界遺産であるアンコール・ワットが描かれています。", trivia: "世界で唯一、国旗に実在する建築物（アンコール・ワット）が描かれています。" },
+  { code: "CY", flag: "🇨🇾", name: "キプロス", region: "アジア", capital: "ニコシア", origin: "白地にキプロス島の地図（銅鉱石を表すオレンジ色）と、平和を象徴する2本のオリーブの枝が描かれています。", trivia: "世界で初めて自国の「地図（国土の形）」をそのままデザインに取り入れた国旗です。" },
+  { code: "KG", flag: "🇰🇬", name: "キルギス", region: "アジア", capital: "ビシュケク", origin: "赤は英雄マナスの勇気、中央の太陽の40本の光線はキルギスを構成する40の部族を表しています。", trivia: "太陽の中心にある模様は、遊牧民の移動式住居「ユルタ（パオ）」の天井の天窓を真下から見た形です。" },
+  { code: "KW", flag: "🇰🇼", name: "クウェート", region: "アジア", capital: "クウェート", origin: "緑は肥沃な大地、白は純潔、赤は勇気、黒は敵の敗北を表す汎アラブ色です。", trivia: "左側の黒い台形は、砂漠から海へと広がるクウェートの地形イメージにも重ねられています。" },
+  { code: "GE", flag: "🇬🇪", name: "ジョージア", region: "アジア", capital: "トビリシ", origin: "白地に大きな赤い十字（聖ゲオルギウス十字）と、四隅に4つの小さな十字が描かれています。", trivia: "中世のエルサレム王国の旗に由来する「ファイブ・クロス・フラッグ」と呼ばれるデザインです。" },
+  { code: "SY", flag: "🇸🇾", name: "シリア", region: "アジア", capital: "ダマスカス", origin: "赤・白・黒の汎アラブ色に、歴史的な連邦国家や自由を象徴する星が配置されています。", trivia: "アラブ世界の歴史的変遷とともにデザインや星の数が変化してきた国旗です。" },
+  { code: "LK", flag: "🇱🇰", name: "スリランカ", region: "アジア", capital: "スリジャヤワルダナプラコッテ", origin: "剣を持つライオンはシンハラ人の勇気、緑とオレンジは国内の他民族を象徴しています。", trivia: "四隅には仏教の聖なる木「菩提樹」の葉が描かれています。" },
+  { code: "TJ", flag: "🇹🇯", name: "タジキスタン", region: "アジア", capital: "ドゥシャンベ", origin: "赤は団結、白は綿花と雪、緑は農業の恵みを表し、中央に王冠と7つの星が描かれています。", trivia: "中央の王冠は国名の由来である「タージ（王冠）」そのものを象徴しています。" },
+  { code: "TM", flag: "🇹🇲", name: "トルクメニスタン", region: "アジア", capital: "アシガバート", origin: "緑はイスラム教と自然、左側の赤い帯には5つの部族を表す伝統の絨毯文様が描かれています。", trivia: "世界で最もデザイン・模様が緻密で複雑な国旗として知られています。" },
+  { code: "BH", flag: "🇧🇭", name: "バーレーン", region: "アジア", capital: "マナーマ", origin: "白は平和、赤はペルシャ湾岸諸国の伝統色を表し、5つの白いギザギザはイスラム教の五行を象徴します。", trivia: "カタールの国旗とよく似ていますが、こちらは鮮やかな赤色でギザギザが5つです。" },
+  { code: "PK", flag: "🇵🇰", name: "パキスタン", region: "アジア", capital: "イスラマバード", origin: "緑と三日月・星はイスラム教徒、左側の白い帯は国内の少数派宗教への尊重を表しています。", trivia: "三日月は進歩を、五芒星は光と知識を象徴しています。" },
+  { code: "BD", flag: "🇧🇩", name: "バングラデシュ", region: "アジア", capital: "ダッカ", origin: "緑は豊かな自然、赤い円は独立の太陽と犠牲となった人々の血を表しています。", trivia: "風になびいた時に真ん中に見えるよう、赤い円が少し左にずらされています。" },
+  { code: "TL", flag: "🇹🇱", name: "東ティモール", region: "アジア", capital: "ディリ", origin: "赤は独立闘争、黄は植民地時代の記憶、黒は克服すべき困難、白い星は平和の光を表しています。", trivia: "2002年に21世紀最初の独立国となった際に正式採用されました。" },
+  { code: "BT", flag: "🇧🇹", name: "ブータン", region: "アジア", capital: "ティンプー", origin: "黄色は国王の権威、オレンジは仏教の精神、中央の白い龍（ドゥク）は国の純潔を表しています。", trivia: "龍が手に持っている宝玉は、国の富と安全を象徴しています。" },
+  { code: "BN", flag: "🇧🇳", name: "ブルネイ", region: "アジア", capital: "バンダルスリブガワン", origin: "黄色は国王の象徴、白と黒の斜め帯は2人の宰相を表し、中央に国章があります。", trivia: "国章の三日月の中にはアラビア語で「常に神の導きの下に奉仕する」と書かれています。" },
+  { code: "MM", flag: "🇲🇲", name: "ミャンマー", region: "アジア", capital: "ネピドー", origin: "黄は連帯、緑は平和と自然、赤は勇気、中央の白い星は連邦の団結を表しています。", trivia: "2010年に現在の3色旗に白い星のデザインへと変更されました。" },
+  { code: "MV", flag: "🇲🇻", name: "モルディブ", region: "アジア", capital: "マーレ", origin: "赤は英雄たちの勇気、緑は平和と繁栄、白い三日月はイスラム教を表しています。", trivia: "かつては真っ赤な無地の旗でしたが、視認性を高めるため緑と三日月が加えられました。" },
+  { code: "MN", flag: "🇲🇳", name: "モンゴル", region: "アジア", capital: "ウランバートル", origin: "赤は進歩と繁栄、青は永遠の蒼き空、左側のソヨンボは自由と独立の象徴です。", trivia: "ソヨンボの一番上の炎は「過去・現在・未来」を表しています。" },
+  { code: "JO", flag: "🇯🇴", name: "ヨルダン", region: "アジア", capital: "アンマン", origin: "黒・白・緑・赤の汎アラブ色に、イスラム教の聖典コーランの最初の7節を表す七芒星があります。", trivia: "星が一般的な五芒星ではなく「7つの角（七芒星）」を持つのが特徴です。" },
+  { code: "LA", flag: "🇱🇦", name: "ラオス", region: "アジア", capital: "ビエンチャン", origin: "赤は独立の血、青はメコン川と繁栄、中央の白い円はメコン川に浮かぶ満月を表しています。", trivia: "社会主義国で唯一、星ではなく円（満月）をシンボルに採用している国旗です。" },
+  { code: "LB", flag: "🇱🇧", name: "レバノン", region: "アジア", capital: "ベイルート", origin: "赤は独立の犠牲、白は雪と平和、中央には聖書にも登場する「レバノン杉」が描かれています。", trivia: "レバノン杉は永遠と不滅の象徴として古代から大切にされてきました。" },
+  { code: "RU", flag: "🇷🇺", name: "ロシア", region: "ヨーロッパ", capital: "モスクワ", origin: "白は高潔と率直さ、青は誠実さと純潔、赤は勇気と愛を表しています。", trivia: "ピョートル大帝がオランダの三色旗を参考に商船旗として作ったのが始まりです。" },
+  { code: "IS", flag: "🇮🇸", name: "アイスランド", region: "ヨーロッパ", capital: "レイキャビク", origin: "青は大西洋と空、白は氷河と雪、赤は火山と地熱を表す「氷と火の国」の象徴です。", trivia: "北欧の兄弟国であることを示すため、ノルウェー国旗の色を反転させて作られました。" },
+  { code: "IE", flag: "🇮🇪", name: "アイルランド", region: "ヨーロッパ", capital: "ダブリン", origin: "緑はカトリック教徒、オレンジはプロテスタント教徒、真ん中の白は両者の平和と融和を表しています。", trivia: "宗教の対立を乗り越えて1つになろうという願いが3色の並びに込められています。" },
+  { code: "AL", flag: "🇦🇱", name: "アルバニア", region: "ヨーロッパ", capital: "ティラナ", origin: "赤地に黒い双頭のワシは、15世紀の国民的英雄スカンデルベグの軍旗に由来しています。", trivia: "アルバニア語で自国のことを「シュチペリア（ワシの国）」と呼びます。" },
+  { code: "AD", flag: "🇦🇩", name: "アンドラ", region: "ヨーロッパ", capital: "アンドラ・ラ・ベリャ", origin: "隣国フランスの青とスペインの赤・黄を組み合わせ、両国に守られた小国の歴史を表しています。", trivia: "国章の下部にはラテン語で「団結した力はより強い」と書かれています。" },
+  { code: "UA", flag: "🇺🇦", name: "ウクライナ", region: "ヨーロッパ", capital: "キーウ", origin: "上の青は澄み渡る青空を、下の黄色は地平線まで広がる黄金色の小麦畑を表しています。", trivia: "「ヨーロッパのパンかご」と呼ばれる豊かな穀倉地帯の風景そのものを描いた国旗です。" },
+  { code: "EE", flag: "🇪🇪", name: "エストニア", region: "ヨーロッパ", capital: "タリン", origin: "青は空と湖、黒は祖国の土と過去の苦難、白は雪と自由への希望を表しています。", trivia: "冬のエストニアの「青い空・黒い森・白い雪」の景色を表しているともいわれます。" },
+  { code: "AT", flag: "🇦🇹", name: "オーストリア", region: "ヨーロッパ", capital: "ウィーン", origin: "12世紀の十字軍の戦いで、公爵の白い軍服が返り血で真っ赤に染まり、ベルトの部分だけ白く残った伝説に由来します。", trivia: "デンマークと並び、世界で最も古い歴史を持つ国旗のひとつです。" },
+  { code: "NL", flag: "🇳🇱", name: "オランダ", region: "ヨーロッパ", capital: "アムステルダム", origin: "赤は勇気、白は信仰、青は忠誠を表し、世界で最も古い歴史を持つ「三色旗」のルーツです。", trivia: "フランスのトリコロールやロシアの国旗など、世界中の三色旗のお手本になりました。" },
+  { code: "MK", flag: "🇲🇰", name: "北マケドニア", region: "ヨーロッパ", capital: "スコピエ", origin: "赤地に黄金の太陽と8方向に広がる光線が描かれ、「自由の新しい太陽」を象徴しています。", trivia: "国歌の歌詞にも登場する「自由の新しい太陽」をそのままビジュアル化した国旗です。" },
+  { code: "GR", flag: "🇬🇷", name: "ギリシャ", region: "ヨーロッパ", capital: "アテネ", origin: "青はエーゲ海と空、白は波しぶきと純潔、左上の十字架はギリシャ正教を表しています。", trivia: "9本の縞模様は、独立戦争の合言葉「自由か死か（エレフテリア・イ・タナトス）」の9音節に由来します。" },
+  { code: "HR", flag: "🇭🇷", name: "クロアチア", region: "ヨーロッパ", capital: "ザグレブ", origin: "赤・白・青の汎スラブ色の中央に、紅白の市松模様（シャホヴニツァ）の盾が描かれています。", trivia: "サッカー代表のユニフォームでも有名な紅白のチェック柄は10世紀から続く伝統の紋章です。" },
+  { code: "SM", flag: "🇸🇲", name: "サンマリノ", region: "ヨーロッパ", capital: "サンマリノ", origin: "白は平和と雪、水色は自由と空を表し、中央にティターノ山の3つの塔を描いた国章があります。", trivia: "現存する世界最古の共和国としての誇りが国章の「LIBERTAS（自由）」の文字に込められています。" },
+  { code: "SK", flag: "🇸🇰", name: "スロバキア", region: "ヨーロッパ", capital: "ブラチスラバ", origin: "白・青・赤の汎スラブ色に、3つの山（タトラ・ファトラ・マトラ）と複十字が描かれた国章があります。", trivia: "ロシア国旗と見分けがつきやすいよう、左寄りに国章が配置されています。" },
+  { code: "SI", flag: "🇸🇮", name: "スロベニア", region: "ヨーロッパ", capital: "リュブリャナ", origin: "白・青・赤の3色に、最高峰トリグラウ山と3つの星を描いた盾の紋章があります。", trivia: "紋章の3つの星は、中世に栄えたツェリェ伯爵家の紋章に由来しています。" },
+  { code: "RS", flag: "🇷🇸", name: "セルビア", region: "ヨーロッパ", capital: "ベオグラード", origin: "赤・青・白の汎スラブ色に、双頭のワシと王冠が描かれた伝統的な国章が配置されています。", trivia: "ロシア国旗と上下が逆の配色（上から赤・青・白）になっています。" },
+  { code: "CZ", flag: "🇨🇿", name: "チェコ", region: "ヨーロッパ", capital: "プラハ", origin: "伝統的なボヘミア王国の白と赤に、スロバキアとの連邦時代に青い三角形が加えられました。", trivia: "チェコスロバキア分離後も、そのままチェコ共和国の国旗として受け継がれました。" },
+  { code: "DK", flag: "🇩🇰", name: "デンマーク", region: "ヨーロッパ", capital: "コペンハーゲン", origin: "赤地に白い十字は「ダンネブロ（デンマークの布）」と呼ばれ、北欧十字の元祖となりました。", trivia: "1219年から使われているとされ、現在も使用されている「世界最古の国旗」としてギネス認定されています。" },
+  { code: "NO", flag: "🇳🇴", name: "ノルウェー", region: "ヨーロッパ", capital: "オスロ", origin: "デンマークの赤白とスウェーデンの青を組み合わせ、自由と独立の象徴としてデザインされました。", trivia: "「すべての国旗の母」とも呼ばれ、この国旗の中に6カ国もの国旗デザインが含まれています。" },
+  { code: "VA", flag: "🇻🇦", name: "バチカン", region: "ヨーロッパ", capital: "バチカン", origin: "黄色（金）と白は教皇の鍵の色であり、中央に聖ペテロの「天国の鍵」と教皇冠が描かれています。", trivia: "スイスと並び、世界の国旗で2つしかない「正方形（1:1）」の国旗です。" },
+  { code: "HU", flag: "🇭🇺", name: "ハンガリー", region: "ヨーロッパ", capital: "ブダペスト", origin: "赤は力と勇気、白は誠実さ、緑は希望と豊かな大地を表しています。", trivia: "イタリア国旗と同じ3色ですが、ハンガリーは横縞のレイアウトです。" },
+  { code: "BG", flag: "🇧🇬", name: "ブルガリア", region: "ヨーロッパ", capital: "ソフィア", origin: "白は平和と自由、緑は豊かな森林と農業、赤は独立のために戦った英雄たちの勇気を表しています。", trivia: "ロシア国旗の真ん中の青を、農業国ブルガリアを象徴する緑に変えて作られました。" },
+  { code: "BY", flag: "🇧🇾", name: "ベラルーシ", region: "ヨーロッパ", capital: "ミンスク", origin: "赤は輝かしい過去、緑は豊かな森、左端には伝統織物「ルシュニク」の民族文様が描かれています。", trivia: "実在する伝統工芸の織物模様をそのまま旗の端にデザインした珍しい国旗です。" },
+  { code: "BE", flag: "🇧🇪", name: "ベルギー", region: "ヨーロッパ", capital: "ブリュッセル", origin: "ブラバント公国の紋章（黒地に黄色いライオン、赤い爪と舌）から採られた3色です。", trivia: "縦横比が「13:15」という正方形に近い独特の比率を持っています。" },
+  { code: "PL", flag: "🇵🇱", name: "ポーランド", region: "ヨーロッパ", capital: "ワルシャワ", origin: "白は国の象徴である白鷲（しろわし）と純潔、赤は勇気と独立への情熱を表しています。", trivia: "インドネシアやモナコの国旗とは上下が逆（上が白、下が赤）の配色です。" },
+  { code: "BA", flag: "🇧🇦", name: "ボスニア・ヘルツェゴビナ", region: "ヨーロッパ", capital: "サラエボ", origin: "黄色い三角形は3つの主要民族の共存を、斜めに並ぶ白い星はヨーロッパとのつながりを表しています。", trivia: "三角形の形は、ボスニア・ヘルツェゴビナの国土のシルエットにも似ています。" },
+  { code: "PT", flag: "🇵🇹", name: "ポルトガル", region: "ヨーロッパ", capital: "リスボン", origin: "緑は未来への希望、赤は革命の血を表し、境界線上に大航海時代を象徴する天球儀と国章があります。", trivia: "大航海時代に世界を切り開いた海洋国家の誇りが天球儀に込められています。" },
+  { code: "MT", flag: "🇲🇹", name: "マルタ", region: "ヨーロッパ", capital: "バレッタ", origin: "白と赤の二色旗の左上に、第二次世界大戦での市民の勇敢さを称えて授与された「ジョージ・クロス」があります。", trivia: "他国（イギリス国王）から授与された勲章がそのまま国旗に描かれている唯一の例です。" },
+  { code: "MC", flag: "🇲🇨", name: "モナコ", region: "ヨーロッパ", capital: "モナコ", origin: "13世紀からモナコを統治するグリマルディ家の紋章の色（赤と白）に由来します。", trivia: "インドネシア国旗と同じ配色ですが、モナコの方が縦横比が正方形に近い（4:5）です。" },
+  { code: "MD", flag: "🇲🇩", name: "モルドバ", region: "ヨーロッパ", capital: "キシナウ", origin: "ルーマニアとの歴史的つながりを示す青・黄・赤の3色に、中央にワシと牛の国章があります。", trivia: "国章のワシは、くちばしに十字架、爪にオリーブの枝と王笏を持っています。" },
+  { code: "ME", flag: "🇲🇪", name: "モンテネグロ", region: "ヨーロッパ", capital: "ポドゴリツァ", origin: "金色の縁取りが施された赤地に、ビザンティン帝国ゆかりの双頭のワシとライオンが描かれています。", trivia: "周囲を金色の枠で囲んだ豪華なデザインの国旗は非常に珍しいです。" },
+  { code: "LV", flag: "🇱🇻", name: "ラトビア", region: "ヨーロッパ", capital: "リガ", origin: "深いえんじ色（ラトビアン・レッド）は、戦場で傷ついた指導者を包んだ白い布の伝説に由来します。", trivia: "中央の白い帯が細め（2:1:2の比率）になっているのが特徴です。" },
+  { code: "LT", flag: "🇱🇹", name: "リトアニア", region: "ヨーロッパ", capital: "ビリニュス", origin: "黄色は太陽と繁栄、緑は森と希望、赤は祖国への愛と勇気を表しています。", trivia: "バルト三国のひとつで、自然豊かなリトアニアの風景を温かみのある3色で表現しています。" },
+  { code: "LI", flag: "🇱🇮", name: "リヒテンシュタイン", region: "ヨーロッパ", capital: "ファドゥーツ", origin: "青は空、赤は炉の火を表し、左上に公国の象徴である黄金の王冠が描かれています。", trivia: "1936年のベルリン五輪でハイチ国旗と全く同じデザインだったことが判明し、翌年王冠を追加しました。" },
+  { code: "RO", flag: "🇷🇴", name: "ルーマニア", region: "ヨーロッパ", capital: "ブカレスト", origin: "青は空と自由、黄は正義と鉱物資源、赤は国民の団結と勇気を表しています。", trivia: "アフリカのチャド共和国の国旗とほぼ全く同じデザイン（青の濃さがわずかに違うだけ）です。" },
+  { code: "LU", flag: "🇱🇺", name: "ルクセンブルク", region: "ヨーロッパ", capital: "ルクセンブルク", origin: "赤・白・水色の3色は、13世紀のルクセンブルク伯爵家の紋章に由来しています。", trivia: "オランダの国旗とよく似ていますが、ルクセンブルクの方が下の青色が明るい水色です。" },
+  { code: "AG", flag: "🇦🇬", name: "アンティグア・バーブーダ", region: "アメリカ", capital: "セントジョンズ", origin: "黒はアフリカのルーツ、青は希望、白は砂浜、赤は活力、昇る太陽は新しい時代の夜明けを表しています。", trivia: "白い三角形がV字型になっており「Victory（勝利）」の意味も込められています。" },
+  { code: "UY", flag: "🇺🇾", name: "ウルグアイ", region: "アメリカ", capital: "モンテビデオ", origin: "9本の青と白の縞は独立当時の9つの県を、左上の太陽は「五月の太陽」を表しています。", trivia: "アルゼンチンと同じ「五月の太陽」が描かれており、太陽の顔が凛々しく描かれています。" },
+  { code: "EC", flag: "🇪🇨", name: "エクアドル", region: "アメリカ", capital: "キト", origin: "黄・青・赤の3色の中央に、最高峰チンボラソ山とアンデスコンドルを描いた国章があります。", trivia: "コロンビア国旗と同じ配色ですが、中央に大きな国章が入っているのが見分け方です。" },
+  { code: "SV", flag: "🇸🇻", name: "エルサルバドル", region: "アメリカ", capital: "サンサルバドル", origin: "中米連邦ゆかりの青と白の縞に、5つの火山と自由の帽子を描いた国章が中央にあります。", trivia: "国章の中にはラテン語で「神・団結・自由」の文字が刻まれています。" },
+  { code: "GY", flag: "🇬🇾", name: "ガイアナ", region: "アメリカ", capital: "ジョージタウン", origin: "「黄金の矢じり」と呼ばれ、緑は森林、白は川、黄は鉱物資源、赤は情熱を表しています。", trivia: "国旗研究の世界的権威ホイットニー・スミス博士がデザインしたことで有名です。" },
+  { code: "CU", flag: "🇨🇺", name: "キューバ", region: "アメリカ", capital: "ハバナ", origin: "3本の青い縞は独立当時の3つの州、白い縞は独立の純粋な理念、赤い三角形は自由への血を表しています。", trivia: "白い星は「孤星（ラ・エストレージャ・ソリタリア）」と呼ばれ、独立の光を象徴しています。" },
+  { code: "GT", flag: "🇬🇹", name: "グアテマラ", region: "アメリカ", capital: "グアテマラシティ", origin: "水色は太平洋とカリブ海の2つの海、白は平和を表し、中央に自由の鳥「ケツァール」が描かれています。", trivia: "ケツァールは捕らえられると死んでしまうため「自由の象徴」とされ、通貨の単位にもなっています。" },
+  { code: "GD", flag: "🇬🇩", name: "グレナダ", region: "アメリカ", capital: "セントジョージズ", origin: "赤は勇気、黄は太陽と知恵、緑は農業を表し、左側には特産品である「ナツメグ」が描かれています。", trivia: "「スパイスの島」と呼ばれるグレナダらしく、特産品のナツメグが誇らしげに描かれています。" },
+  { code: "CR", flag: "🇨🇷", name: "コスタリカ", region: "アメリカ", capital: "サンホセ", origin: "青は空と機会、白は平和と知恵、赤は国民の温かさと情熱を表しています。", trivia: "軍隊を持たない平和国家として知られ、1848年にフランスの三色旗を参考に作られました。" },
+  { code: "CO", flag: "🇨🇴", name: "コロンビア", region: "アメリカ", capital: "ボゴタ", origin: "上の黄色（幅が2倍）は黄金と豊かな大地、青は2つの大洋、赤は独立のために流された血を表しています。", trivia: "上の黄色だけが他の2色の「2倍の太さ」になっているのが特徴です。" },
+  { code: "JM", flag: "🇯🇲", name: "ジャマイカ", region: "アメリカ", capital: "キングストン", origin: "緑は希望と農業、黄色は太陽と天然資源、黒は困難を乗り越える国民の強さを表しています。", trivia: "世界の国旗の中で唯一「赤・白・青」の3色を1つも使っていない国旗です。" },
+  { code: "SR", flag: "🇸🇷", name: "スリナム", region: "アメリカ", capital: "パラマリボ", origin: "緑は肥沃な大地、白は正義と自由、赤は進歩への愛、中央の黄色い星は多民族の団結を表しています。", trivia: "オランダ領から独立した1975年に制定された希望に満ちたデザインです。" },
+  { code: "VC", flag: "🇻🇨", name: "セントビンセント・グレナディーン", region: "アメリカ", capital: "キングスタウン", origin: "青は空と海、黄は太陽、緑は豊かな植物を表し、中央の3つの緑のダイヤは「アンティル諸島の宝石」を意味します。", trivia: "3つのひし形は国名の頭文字「V」の形に並べられています。" },
+  { code: "KN", flag: "🇰🇳", name: "セントクリストファー・ネイビス", region: "アメリカ", capital: "バセテール", origin: "緑は肥沃な大地、赤は独立への闘い、黒はアフリカの遺産、2つの星は希望と自由を表しています。", trivia: "カリブ海の2つの島（セントクリストファー島とネイビス島）の団結を象徴しています。" },
+  { code: "LC", flag: "🇱🇨", name: "セントルシア", region: "アメリカ", capital: "カストリーズ", origin: "水色はカリブ海、中央の黒と黄色の三角形は世界遺産の双子の火山「ピトン山」を表しています。", trivia: "島の象徴である2つの美しい火山を幾何学デザインに落とし込んだスタイリッシュな国旗です。" },
+  { code: "CL", flag: "🇨🇱", name: "チリ", region: "アメリカ", capital: "サンティアゴ", origin: "白はアンデス山脈の雪、青は太平洋と空、赤は独立の血、白い星は進歩と名誉への導きを表しています。", trivia: "アメリカのテキサス州の旗と非常によく似ていますが、チリの方が1817年制定で先輩です。" },
+  { code: "DO", flag: "🇩🇴", name: "ドミニカ共和国", region: "アメリカ", capital: "サントドミンゴ", origin: "青は自由、赤は独立の犠牲、白い十字架は信仰と救済を表し、中央に聖書が開かれた国章があります。", trivia: "世界で唯一、国章の中に「キリスト教の聖書」が実際に描かれている国旗です。" },
+  { code: "DM", flag: "🇩🇲", name: "ドミニカ国", region: "アメリカ", capital: "ロゾー", origin: "緑は豊かな森、十字はキリスト教、中央の赤い円には国鳥の「ミカドボウシインコ」が描かれています。", trivia: "インコの羽の色として、国旗では非常に珍しい「紫色」が使われています。" },
+  { code: "TT", flag: "🇹🇹", name: "トリニダード・トバゴ", region: "アメリカ", capital: "ポートオブスペイン", origin: "赤は太陽と活力、白は海と平等、黒は大地と国民の強い絆を表しています。", trivia: "斜めの黒帯は、カリブ海に浮かぶトリニダード島とトバゴ島の2つの島をつなぐ架け橋です。" },
+  { code: "NI", flag: "🇳🇮", name: "ニカラグア", region: "アメリカ", capital: "マナグア", origin: "青と白の縞に、中央の三角形の中に5つの火山と平和の虹が描かれた国章があります。", trivia: "国章の中に「虹」が描かれている非常に珍しい国旗のひとつです。" },
+  { code: "HT", flag: "🇭🇹", name: "ハイチ", region: "アメリカ", capital: "ポルトープランス", origin: "フランス三色旗から白を取り除いた青と赤に、中央に「団結は力なり」と書かれた国章があります。", trivia: "世界初の黒人共和国として独立した誇りが込められています。" },
+  { code: "PA", flag: "🇵🇦", name: "パナマ", region: "アメリカ", capital: "パナマシティ", origin: "白は平和、青と赤は国内の二大政党を表し、2つの星は純潔と誠実さを象徴しています。", trivia: "パナマ運河によって太平洋と大西洋をつなぐ「世界の十字路」の調和を表現しています。" },
+  { code: "BS", flag: "🇧🇸", name: "バハマ", region: "アメリカ", capital: "ナッソー", origin: "アクアマリン（水色）はカリブの美しい海、黄色は砂浜と太陽、黒い三角形は国民の団結を表しています。", trivia: "バハマの美しいリゾートビーチの色合いがそのまま表現されています。" },
+  { code: "PY", flag: "🇵🇾", name: "パラグアイ", region: "アメリカ", capital: "アスンシオン", origin: "赤は正義、白は平和、青は自由を表し、中央に国章が描かれています。", trivia: "世界の国旗で唯一「表と裏で中央の紋章のデザインが異なる（表は国章、裏は国庫印）」国旗です。" },
+  { code: "BB", flag: "🇧🇧", name: "バルバドス", region: "アメリカ", capital: "ブリッジタウン", origin: "青は海と空、黄色は砂浜を表し、中央には海の神ポセイドンの「三叉の矛（トライデント）」が描かれています。", trivia: "矛の柄が折れているのは、イギリス植民地時代からの決別と独立を意味しています。" },
+  { code: "VE", flag: "🇻🇪", name: "ベネズエラ", region: "アメリカ", capital: "カラカス", origin: "大コロンビアゆかりの黄・青・赤の3色に、独立当時の州を表す8つの白い星がアーチ状に並んでいます。", trivia: "2006年に独立の英雄シモン・ボリバルの願いを反映して星が7個から8個に増えました。" },
+  { code: "BZ", flag: "🇧🇿", name: "ベリーズ", region: "アメリカ", capital: "ベルモパン", origin: "青地に上下の赤い帯、中央にマホガニーの木と2人の木こりが描かれた国章があります。", trivia: "世界の国旗の中で最も多くの色数（12色以上）が使われている非常にカラフルな国旗です。" },
+  { code: "PE", flag: "🇵🇪", name: "ペルー", region: "アメリカ", capital: "リマ", origin: "独立の英雄サン・マルティン将軍が、白い胴体に赤い翼を持つフラミンゴの群れを見て思いついた配色です。", trivia: "「自由の鳥」フラミンゴからインスピレーションを得た美しい赤白の縦三分割です。" },
+  { code: "BO", flag: "🇧🇴", name: "ボリビア", region: "アメリカ", capital: "ラパス（スクレ）", origin: "赤は勇気、黄は鉱物資源、緑は豊かな自然を表し、中央にアルパカやポトシ銀山を描いた国章があります。", trivia: "国章の中には南米の動物「アルパカ」が描かれています。" },
+  { code: "HN", flag: "🇭🇳", name: "ホンジュラス", region: "アメリカ", capital: "テグシガルパ", origin: "青は2つの海、白は平和を表し、中央の5つの星は旧中米連邦の5カ国の再統合への願いを込めています。", trivia: "中央の星はアルファベットの「H（ホンジュラス）」の形に並んでいます。" },
+  { code: "MX", flag: "🇲🇽", name: "メキシコ", region: "アメリカ", capital: "メキシコシティ", origin: "緑は独立と希望、白は純潔、赤は団結を表し、中央にアステカ伝説の「サボテンの上で蛇をくわえるワシ」が描かれています。", trivia: "伝説の通りワシがサボテンに止まっていた場所が、現在の首都メキシコシティの起源です。" },
+  { code: "DZ", flag: "🇩🇿", name: "アルジェリア", region: "アフリカ・オセアニア", capital: "アルジェ", origin: "緑はイスラム教と自然、白は純潔と平和を表し、中央に赤い三日月と星が描かれています。", trivia: "三日月と星が赤色なのは、独立戦争で命を捧げた人々への敬意が込められているためです。" },
+  { code: "AO", flag: "🇦🇴", name: "アンゴラ", region: "アフリカ・オセアニア", capital: "ルアンダ", origin: "赤は自由への闘い、黒はアフリカ大陸を表し、中央に労働者を象徴する歯車・ナタ・星が描かれています。", trivia: "工業を表す歯車と農業を表すナタ（山刀）が組み合わさった力強いデザインです。" },
+  { code: "UG", flag: "🇺🇬", name: "ウガンダ", region: "アフリカ・オセアニア", capital: "カンパラ", origin: "黒はアフリカの人々、黄は太陽、赤は友愛を表し、中央に国鳥の「ホオジロカンムリヅル」が描かれています。", trivia: "ツルが片足を上げているのは「未来に向かって前進するウガンダ」を象徴しています。" },
+  { code: "EG", flag: "🇪🇬", name: "エジプト", region: "アフリカ・オセアニア", capital: "カイロ", origin: "赤は革命と勇気、白は明るい未来、黒は過去の圧政からの解放を表し、中央に「サラディンのワシ」があります。", trivia: "アラブ世界の多くの国旗に影響を与えた「アラブ解放旗」の代表格です。" },
+  { code: "SZ", flag: "🇸🇿", name: "エスワティニ", region: "アフリカ・オセアニア", capital: "ムババーネ", origin: "青は平和、黄は鉱物資源、赤は過去の戦いを表し、中央に伝統の盾と2本の槍が描かれています。", trivia: "黒と白の盾は「白人と黒人の平和的共存」を象徴しています。" },
+  { code: "ET", flag: "🇪🇹", name: "エチオピア", region: "アフリカ・オセアニア", capital: "アディスアベバ", origin: "緑・黄・赤の配色は「汎アフリカ色」の元祖となり、中央の青い円と星は多様な民族の平等を表しています。", trivia: "植民地にならなかった独立の誇りから、多くのアフリカ諸国がこの3色を国旗に取り入れました。" },
+  { code: "ER", flag: "🇪🇷", name: "エリトリア", region: "アフリカ・オセアニア", capital: "アスマラ", origin: "緑は農業、青は紅海、赤は独立の犠牲を表し、左側にオリーブの葉と花輪が描かれています。", trivia: "オリーブの葉の数は、独立戦争が続いた年数と同じ「30枚」描かれています。" },
+  { code: "GH", flag: "🇬🇭", name: "ガーナ", region: "アフリカ・オセアニア", capital: "アクラ", origin: "赤は独立の血、黄は豊富な金（ゴールド）、緑は森林を表し、中央の黒い星は「アフリカの自由の導きの星」です。", trivia: "1957年にサハラ以南のアフリカで最初に独立を果たし、汎アフリカ色を広めた先駆者です。" },
+  { code: "CV", flag: "🇨🇻", name: "カーボベルデ", region: "アフリカ・オセアニア", capital: "プライア", origin: "青は大西洋と空、白は平和、赤は努力を表し、10個の星は国を構成する10の島々を象徴しています。", trivia: "10の島が円を描くように配置され、団結を表現しています。" },
+  { code: "GA", flag: "🇬🇦", name: "ガボン", region: "アフリカ・オセアニア", capital: "リーブルビル", origin: "緑は豊かな森林資源、黄色は赤道と太陽、青は南大西洋を表しています。", trivia: "赤道直下に位置するガボンの地理的特徴をシンプルかつ美しく表現しています。" },
+  { code: "CM", flag: "🇨🇲", name: "カメルーン", region: "アフリカ・オセアニア", capital: "ヤウンデ", origin: "緑は南部の森林、赤は団結、黄は北部のサバンナと太陽を表し、中央に統一の星があります。", trivia: "フランス語圏と英語圏の地域がひとつにまとまった「統一の星」が中央で輝いています。" },
+  { code: "GM", flag: "🇬🇲", name: "ガンビア", region: "アフリカ・オセアニア", capital: "バンジュール", origin: "赤は太陽、青は国土を流れるガンビア川、緑は農業と森林、白い線は平和を表しています。", trivia: "国全体を貫く「ガンビア川」の地理をそのままデザインしたユニークな国旗です。" },
+  { code: "GN", flag: "🇬🇳", name: "ギニア", region: "アフリカ・オセアニア", capital: "コナクリ", origin: "赤は労働と犠牲、黄は太陽と黄金、緑は豊かな自然を表しています。", trivia: "マリ国旗とは左右の色の並びが逆（左から赤・黄・緑）になっています。" },
+  { code: "GW", flag: "🇬🇼", name: "ギニアビサウ", region: "アフリカ・オセアニア", capital: "ビサウ", origin: "赤は独立の犠牲、黄は太陽と収穫、緑は希望、黒い星はアフリカの自由を表しています。", trivia: "独立運動の指導者アミルカル・カブラル率いる党の旗をベースに作られました。" },
+  { code: "CI", flag: "🇨🇮", name: "コートジボワール", region: "アフリカ・オセアニア", capital: "ヤムスクロ", origin: "オレンジは北部のサバンナと発展、白は平和、緑は南部の森林と希望を表しています。", trivia: "アイルランド国旗とは左右が逆（左からオレンジ・白・緑）の配色です。" },
+  { code: "KM", flag: "🇰🇲", name: "コモロ", region: "アフリカ・オセアニア", capital: "モロニ", origin: "4本の縞と4つの星はコモロ諸島の4つの島を表し、緑の三角形と三日月はイスラム教を象徴しています。", trivia: "島々の団結を色と星の数で二重に表現しています。" },
+  { code: "CG", flag: "🇨🇬", name: "コンゴ共和国", region: "アフリカ・オセアニア", capital: "ブラザビル", origin: "緑は豊かな森林、黄は友好と高潔さ、赤は独立への情熱を表す汎アフリカ色の斜め分割です。", trivia: "斜めに3色が並んでいるのが隣国のコンゴ民主共和国との見分け方です。" },
+  { code: "CD", flag: "🇨🇩", name: "コンゴ民主共和国", region: "アフリカ・オセアニア", capital: "キンシャサ", origin: "水色は平和、赤は殉教者の血、黄は国の富、左上の大きな星は輝かしい未来を表しています。", trivia: "広大な国土と豊かな資源を持つ国の希望を鮮やかな水色で表現しています。" },
+  { code: "ST", flag: "🇸🇹", name: "サントメ・プリンシペ", region: "アフリカ・オセアニア", capital: "サントメ", origin: "緑・黄・赤の汎アフリカ色に、2つの主要な島（サントメ島とプリンシペ島）を表す2つの黒い星があります。", trivia: "「赤道直下の楽園」と呼ばれる美しい島国の国旗です。" },
+  { code: "ZM", flag: "🇿🇲", name: "ザンビア", region: "アフリカ・オセアニア", capital: "ルサカ", origin: "緑は豊かな自然、右下の赤・黒・オレンジは自由・国民・銅資源を表し、その上をサンショクウミワシが舞います。", trivia: "右端にすべての要素が寄せられている非常に珍しいレイアウトの国旗です。" },
+  { code: "SL", flag: "🇸🇱", name: "シエラレオネ", region: "アフリカ・オセアニア", capital: "フリータウン", origin: "緑は農業と山々、白は統一と正義、青は天然の良港であるフリータウンの海を表しています。", trivia: "緑・白・青の爽やかな3色構成が特徴です。" },
+  { code: "DJ", flag: "🇩🇯", name: "ジブチ", region: "アフリカ・オセアニア", capital: "ジブチ", origin: "水色は海と空、緑は大地、白は平和、赤い星は国家の統一と独立を表しています。", trivia: "国内の2つの主要民族（イッサ族とアファール族）の調和を表現しています。" },
+  { code: "ZW", flag: "🇿🇼", name: "ジンバブエ", region: "アフリカ・オセアニア", capital: "ハラレ", origin: "緑は農業、黄は鉱物、赤は独立の血、黒は国民を表し、左側に世界遺産グレート・ジンバブエの「石の鳥」があります。", trivia: "古代遺跡から発掘された伝説の鳥の彫刻が国のシンボルとして描かれています。" },
+  { code: "SD", flag: "🇸🇩", name: "スーダン", region: "アフリカ・オセアニア", capital: "ハルツーム", origin: "赤・白・黒・緑の汎アラブ色で構成され、イスラムの繁栄とアラブの団結を象徴しています。", trivia: "緑の三角形は「ナイル川の恵みと農業の繁栄」を表しています。" },
+  { code: "SC", flag: "🇸🇨", name: "セーシェル", region: "アフリカ・オセアニア", capital: "ビクトリア", origin: "青は空と海、黄は太陽、赤は愛と団結、白は正義、緑は大地を表し、未来に向かって放射状に広がるデザインです。", trivia: "5つの色が扇のように広がる非常にダイナミックでモダンな国旗です。" },
+  { code: "GQ", flag: "🇬🇶", name: "赤道ギニア", region: "アフリカ・オセアニア", capital: "マラボ", origin: "緑は自然、白は平和、赤は独立、青は海を表し、中央に神聖な「パンヤノキ（綿の木）」が描かれています。", trivia: "かつてスペインと地元の王が平和条約を結んだ木が国章に描かれています。" },
+  { code: "SN", flag: "🇸🇳", name: "セネガル", region: "アフリカ・オセアニア", capital: "ダカール", origin: "緑はイスラム教と希望、黄は富と芸術、赤は独立の情熱を表し、中央に緑の星があります。", trivia: "マリ国旗と同じ3色ですが、真ん中に緑色の五芒星が入っているのが特徴です。" },
+  { code: "SO", flag: "🇸🇴", name: "ソマリア", region: "アフリカ・オセアニア", capital: "モガディシュ", origin: "水色は澄んだ空とインド洋、中央の白い五芒星はソマリ人が暮らす5つの地域を表しています。", trivia: "独立を支援した国連の旗（水色と白）への感謝を込めてこの配色が選ばれました。" },
+  { code: "TZ", flag: "🇹🇿", name: "タンザニア", region: "アフリカ・オセアニア", capital: "ドドマ", origin: "緑は豊かな自然、青はインド洋、黒は国民、黄色の帯は豊富な鉱物資源を表しています。", trivia: "1964年にタンガニーカとザンジバルの2カ国が合併した際、両国の国旗を組み合わせて作られました。" },
+  { code: "TD", flag: "🇹🇩", name: "チャド", region: "アフリカ・オセアニア", capital: "ンジャメナ", origin: "青は空と希望、黄は太陽とサハラ砂漠、赤は進歩と団結を表しています。", trivia: "ルーマニアの国旗とほぼ同じデザインで、オリンピックでも話題になったことがあります。" },
+  { code: "CF", flag: "🇨🇫", name: "中央アフリカ共和国", region: "アフリカ・オセアニア", capital: "バンギ", origin: "フランスの青・白とアフリカの緑・黄を組み合わせ、中央を貫く赤い帯は全人類の共通の血を表しています。", trivia: "ヨーロッパとアフリカの協力と友情を願ってデザインされました。" },
+  { code: "TN", flag: "🇹🇳", name: "チュニジア", region: "アフリカ・オセアニア", capital: "チュニス", origin: "赤はオスマン帝国ゆかりの伝統色、中央の白い円は太陽、赤い三日月と星はイスラムの団結を表しています。", trivia: "1831年に制定され、アフリカ大陸で最も古い歴史を持つ国旗のひとつです。" },
+  { code: "TG", flag: "🇹🇬", name: "トーゴ", region: "アフリカ・オセアニア", capital: "ロメ", origin: "5本の縞は5つの地域、緑は農業、黄は鉱物資源、赤は愛国心、白い星は希望を表しています。", trivia: "縦横比が建築や美術で最も美しいとされる「黄金比（1 : 1.618）」で作られています。" },
+  { code: "NG", flag: "🇳🇬", name: "ナイジェリア", region: "アフリカ・オセアニア", capital: "アブジャ", origin: "左右の緑は豊かな森林と農業の恵み、中央の白は平和と団結を表しています。", trivia: "独立前のデザインコンテストで、当時23歳の大学生の作品が3,000点の中から選ばれました。" },
+  { code: "NA", flag: "🇳🇦", name: "ナミビア", region: "アフリカ・オセアニア", capital: "ウィントフック", origin: "青は空と大西洋、赤は国民の勇気、緑は農業を表し、左上に生命とエネルギーの象徴である太陽があります。", trivia: "12本の光線を持つ黄金の太陽がナミブ砂漠の輝きを表現しています。" },
+  { code: "NE", flag: "🇳🇪", name: "ニジェール", region: "アフリカ・オセアニア", capital: "ニアメ", origin: "オレンジはサハラ砂漠、白は純潔とニジェール川、緑は肥沃な大地、中央の丸は太陽を表しています。", trivia: "インド国旗と同じ3色ですが、中央が法輪ではなくオレンジ色の太陽になっています。" },
+  { code: "BF", flag: "🇧🇫", name: "ブルキナファソ", region: "アフリカ・オセアニア", capital: "ワガドゥグー", origin: "赤は革命、緑は豊かな自然、中央の黄色い星は革命を導く光を表しています。", trivia: "国名の「ブルキナファソ」は現地語で「高潔な人々の国」という意味です。" },
+  { code: "BI", flag: "🇧🇮", name: "ブルンジ", region: "アフリカ・オセアニア", capital: "ギテガ", origin: "白いX字は平和、緑は希望、赤は独立の苦難、中央の3つの星は「統一・労働・進歩」のモットーを表しています。", trivia: "3つの星は国内の3つの民族（フツ・ツチ・トゥワ）の調和も意味しています。" },
+  { code: "BJ", flag: "🇧🇯", name: "ベナン", region: "アフリカ・オセアニア", capital: "ポルトノボ", origin: "緑は希望、黄色は豊かな富、赤は祖先の勇気を表す汎アフリカ色です。", trivia: "左側の緑だけが縦帯になっている独特のレイアウトです。" },
+  { code: "BW", flag: "🇧🇼", name: "ボツワナ", region: "アフリカ・オセアニア", capital: "ハボローネ", origin: "水色は生命の源である「雨と水」を、中央の白縁の黒帯は人種間の調和（国章のシマウマ）を表しています。", trivia: "砂漠が多い国のため「雨（プーラ）」が何より尊ばれ、通貨の単位もプーラです。" },
+  { code: "MG", flag: "🇲🇬", name: "マダガスカル", region: "アフリカ・オセアニア", capital: "アンタナナリボ", origin: "白は純潔、赤は主権、緑は希望を表し、かつてのメリナ王国の伝統色と東南アジアのルーツを受け継いでいます。", trivia: "赤と白の配色は、マダガスカル人の祖先が渡ってきたインドネシアの旗にも通じています。" },
+  { code: "MW", flag: "🇲🇼", name: "マラウイ", region: "アフリカ・オセアニア", capital: "リロングウェ", origin: "黒は国民、赤は自由の血、緑は自然を表し、一番上の昇る赤い太陽はアフリカ全体の希望と夜明けを象徴します。", trivia: "31本の光線を放つ昇り太陽が印象的なデザインです。" },
+  { code: "ML", flag: "🇲🇱", name: "マリ", region: "アフリカ・オセアニア", capital: "バマコ", origin: "緑は豊かな自然と農業、黄は純潔と鉱物資源、赤は独立のために戦った勇気を表しています。", trivia: "汎アフリカ色の縦三色旗の代表格です。" },
+  { code: "SS", flag: "🇸🇸", name: "南スーダン", region: "アフリカ・オセアニア", capital: "ジュバ", origin: "黒は国民、赤は自由の血、緑は豊かな大地、青はナイル川の水、黄色い星は国家の統一を表しています。", trivia: "2011年に世界で最も新しく独立した国の国旗です。" },
+  { code: "MU", flag: "🇲🇺", name: "モーリシャス", region: "アフリカ・オセアニア", capital: "ポートルイス", origin: "赤は独立の闘い、青はインド洋、黄色は独立の新しい光、緑は豊かな自然を表しています。", trivia: "「インド洋の貴婦人」と呼ばれる美しい島国の4つの魅力を4色の横縞で表現しています。" },
+  { code: "MR", flag: "🇲🇷", name: "モーリタニア", region: "アフリカ・オセアニア", capital: "ヌアクショット", origin: "緑はイスラム教と希望、黄色の三日月と星はサハラ砂漠の黄金、上下の赤は独立の犠牲を表しています。", trivia: "2017年の国民投票によって、上下に2本の赤い帯が追加されました。" },
+  { code: "MZ", flag: "🇲🇿", name: "モザンビーク", region: "アフリカ・オセアニア", capital: "マプト", origin: "緑は農業、黒はアフリカ、黄は鉱物資源を表し、左側に教育を表す「本」、農業の「クワ」、防衛の「銃」が描かれています。", trivia: "世界の国旗の中で唯一、近代的な自動小銃（AK-47）が描かれている国旗です。" },
+  { code: "MA", flag: "🇲🇦", name: "モロッコ", region: "アフリカ・オセアニア", capital: "ラバト", origin: "王家の色である深い赤地に、イスラムの五柱と知恵を表す緑の五芒星（ソロモンの印章）が描かれています。", trivia: "シンプルながら力強いコントラストで、1915年から使われている伝統ある国旗です。" },
+  { code: "LY", flag: "🇱🇾", name: "リビア", region: "アフリカ・オセアニア", capital: "トリポリ", origin: "赤・黒・緑の3色はリビアの3つの歴史的地域（フェザーン・キレナイカ・トリポリタニア）を表しています。", trivia: "2011年の民主化革命の際に、1951年独立当時の国旗が再び採用されました。" },
+  { code: "LR", flag: "🇱🇷", name: "リベリア", region: "アフリカ・オセアニア", capital: "モンロビア", origin: "11本の縞は独立宣言に署名した11人、白い星は当時アフリカ唯一の独立共和国だった誇りを表しています。", trivia: "解放されたアメリカの黒人奴隷によって建国された歴史から、星条旗をモデルにしています。" },
+  { code: "RW", flag: "🇷🇼", name: "ルワンダ", region: "アフリカ・オセアニア", capital: "キガリ", origin: "青は平和と幸福、黄は経済発展、緑は繁栄への希望、右上の太陽は知恵と透明性を表しています。", trivia: "2001年に国民の和解と新しい未来を象徴するためにデザインが一新されました。" },
+  { code: "LS", flag: "🇱🇸", name: "レソト", region: "アフリカ・オセアニア", capital: "マセル", origin: "青は雨、白は平和、緑は繁栄を表し、中央に国民の伝統的な帽子「モコロトロ（バソトハット）」が描かれています。", trivia: "国内の山の形をモデルにした伝統の麦わら帽子がそのまま国旗のシンボルになっています。" },
+  { code: "KI", flag: "🇰🇮", name: "キリバス", region: "アフリカ・オセアニア", capital: "タラワ", origin: "青い波線は太平洋、昇る太陽の17本の光線は17の島々を、その上を飛ぶ鳥は自由と力を表しています。", trivia: "日付変更線に最も近く「世界で一番早く新しい1日が始まる国」の太陽が描かれています。" },
+  { code: "WS", flag: "🇼🇸", name: "サモア", region: "アフリカ・オセアニア", capital: "アピア", origin: "赤は勇気、青は自由、白は純潔を表し、左上の青い四角の中に南十字星の5つの星が描かれています。", trivia: "1962年にポリネシアで最初の独立国となった誇りが込められています。" },
+  { code: "SB", flag: "🇸🇧", name: "ソロモン諸島", region: "アフリカ・オセアニア", capital: "ホニアラ", origin: "青は海、緑は大地、黄色の斜め線は太陽の光を表し、5つの白い星は独立当時の5つの州を象徴しています。", trivia: "南太平洋の美しい海と島々を爽やかな配色で表現しています。" },
+  { code: "TV", flag: "🇹🇻", name: "ツバル", region: "アフリカ・オセアニア", capital: "フナフティ", origin: "水色は太平洋を表し、9つの黄色い星はツバルを構成する9つの環礁（島々）の実際の地理配置通りに並んでいます。", trivia: "星の位置を地図と照らし合わせると、実際の島の並び方と同じになっているユニークな国旗です。" },
+  { code: "TO", flag: "🇹🇴", name: "トンガ", region: "アフリカ・オセアニア", capital: "ヌクアロファ", origin: "赤はキリストの血、白は純潔、赤い十字架はキリスト教への深い信仰を表しています。", trivia: "赤十字のマークと似ていますが、トンガの方が先に使っていたため左上に寄せる形に調整されました。" },
+  { code: "NR", flag: "🇳🇷", name: "ナウル", region: "アフリカ・オセアニア", capital: "ヤレン", origin: "青は太平洋、中央の黄色い線は赤道を、そのすぐ下の12角の白い星はナウルの12の部族を表しています。", trivia: "「赤道のすぐ南に位置するナウル島」という地理的位置がそのまま地図のように描かれています。" },
+  { code: "NZ", flag: "🇳🇿", name: "ニュージーランド", region: "アフリカ・オセアニア", capital: "ウェリントン", origin: "ユニオンジャックはイギリス連邦の一員であることを、白縁の赤い4つの星は「南十字星」を表しています。", trivia: "オーストラリア国旗とよく似ていますが、ニュージーランドは星が赤色で4つだけです。" },
+  { code: "VU", flag: "🇻🇺", name: "バヌアツ", region: "アフリカ・オセアニア", capital: "ポートビラ", origin: "赤は団結、緑は島々の自然、黒は国民、黄色のY字は島々の配置と福音の光を表しています。", trivia: "左側の黒い三角形の中には、繁栄を象徴する「イノシシの牙」と「シダの葉」が描かれています。" },
+  { code: "PG", flag: "🇵🇬", name: "パプアニューギニア", region: "アフリカ・オセアニア", capital: "ポートモレスビー", origin: "赤と黒は伝統工芸の色で、左下に南十字星、右上に国鳥である「ゴクラクチョウ（極楽鳥）」が描かれています。", trivia: "1971年の公募で、当時15歳の少女スーザン・カリケさんがデザインした作品が選ばれました。" },
+  { code: "FJ", flag: "🇫🇯", name: "フィジー", region: "アフリカ・オセアニア", capital: "スバ", origin: "水色は太平洋を表し、右側の盾にはサトウキビ・ヤシの木・バナナ・平和のハトが描かれています。", trivia: "南国の豊かな恵みが国章の中にぎっしり描かれています。" },
+  { code: "MH", flag: "🇲🇭", name: "マーシャル諸島", region: "アフリカ・オセアニア", capital: "マジュロ", origin: "青は太平洋、オレンジと白の斜め帯は赤道と2つの列島を、24の角を持つ星は24の自治体を象徴しています。", trivia: "星が24もの光線を持つ非常にユニークなデザインです。" },
+  { code: "FM", flag: "🇫🇲", name: "ミクロネシア連邦", region: "アフリカ・オセアニア", capital: "パリキール", origin: "水色は太平洋の海を、4つの白い星は連邦を構成する4つの州（ヤップ・チューク・ポンペイ・コスラエ）を表しています。", trivia: "国連旗の水色をベースに、4つの島の団結を表現しています。" }
+];
+
+const flagGrid = document.getElementById("flagGrid");
+const filterBtns = document.querySelectorAll(".filter-btn");
+const searchInput = document.getElementById("searchInput");
+const countText = document.getElementById("countText");
+const modalOverlay = document.getElementById("modalOverlay");
+const closeBtn = document.getElementById("closeBtn");
+const depInput = document.getElementById("depInput");
+const arrInput = document.getElementById("arrInput");
+const swapBtn = document.getElementById("swapBtn");
+const placeList = document.getElementById("placeList");
+const routeResult = document.getElementById("routeResult");
+
+let currentRegion = "all";
+let currentKeyword = "";
+
+function renderCards() {
+  flagGrid.innerHTML = "";
+  const filtered = countriesData.filter(c => {
+    const matchRegion = currentRegion === "all" || c.region === currentRegion;
+    const matchKeyword = c.name.includes(currentKeyword) || c.capital.includes(currentKeyword) || c.origin.includes(currentKeyword) || c.trivia.includes(currentKeyword);
+    return matchRegion && matchKeyword;
+  });
+  countText.textContent = `${filtered.length} カ国を表示中`;
+  filtered.forEach(c => {
+    const card = document.createElement("div");
+    card.className = "flag-card";
+    card.innerHTML = `<div class="flag-box" style="display:flex;align-items:center;justify-content:center;font-size:90px;background:#0f172a;">${c.flag}</div><div class="flag-card-info"><h2>${c.name}</h2><span class="region-tag">${c.region}</span></div>`;
+    card.addEventListener("click", () => openModal(c));
+    flagGrid.appendChild(card);
+  });
+}
+
+const coordsDB = {
+  "北海道": [42.77, 141.69], "新千歳空港": [42.77, 141.69], "函館空港": [41.77, 140.82],
+  "青森": [40.73, 140.69], "青森空港": [40.73, 140.69], "三沢空港": [40.70, 141.37],
+  "岩手": [39.42, 141.13], "いわて花巻空港": [39.42, 141.13], "宮城": [38.13, 140.91], "仙台空港": [38.13, 140.91],
+  "秋田": [39.61, 140.21], "秋田空港": [39.61, 140.21], "大館能代空港": [40.19, 140.37],
+  "山形": [38.41, 140.37], "山形空港": [38.41, 140.37], "庄内空港": [38.81, 139.78],
+  "福島": [37.22, 140.42], "福島空港": [37.22, 140.42], "茨城": [36.18, 140.41], "茨城空港": [36.18, 140.41],
+  "千葉": [35.76, 140.38], "成田国際空港": [35.76, 140.38], "成田空港": [35.76, 140.38],
+  "日本": [35.54, 139.77], "東京": [35.54, 139.77], "羽田空港": [35.54, 139.77], "東京国際空港": [35.54, 139.77], "八丈島空港": [33.11, 139.78],
+  "新潟": [37.95, 139.11], "新潟空港": [37.95, 139.11], "佐渡空港": [38.06, 138.41], "富山": [36.64, 137.18], "富山空港": [36.64, 137.18],
+  "石川": [36.39, 136.40], "小松空港": [36.39, 136.40], "能登空港": [37.29, 136.96], "長野": [36.16, 137.92], "信州まつもと空港": [36.16, 137.92],
+  "静岡": [34.79, 138.18], "富士山静岡空港": [34.79, 138.18], "愛知": [34.85, 136.80], "名古屋": [34.85, 136.80], "中部国際空港": [34.85, 136.80], "セントレア": [34.85, 136.80], "県営名古屋空港": [35.25, 136.92],
+  "岐阜": [35.39, 136.87], "岐阜飛行場": [35.39, 136.87], "大阪": [34.43, 135.23], "関西国際空港": [34.43, 135.23], "伊丹空港": [34.78, 135.43],
+  "鳥取": [35.53, 134.16], "鳥取空港": [35.53, 134.16], "米子空港": [35.49, 133.23],
+  "島根": [35.41, 132.89], "出雲空港": [35.41, 132.89], "石見空港": [34.67, 131.79], "隠岐空港": [36.17, 133.32],
+  "岡山": [34.75, 133.85], "岡山空港": [34.75, 133.85], "広島": [34.43, 132.91], "広島空港": [34.43, 132.91],
+  "山口": [33.93, 131.27], "山口宇部空港": [33.93, 131.27], "岩国錦帯橋空港": [34.14, 132.23],
+  "徳島": [34.13, 134.60], "徳島空港": [34.13, 134.60], "香川": [34.21, 134.01], "高松空港": [34.21, 134.01],
+  "愛媛": [33.82, 132.70], "松山空港": [33.82, 132.70], "高知": [33.54, 133.66], "高知空港": [33.54, 133.66],
+  "福岡": [33.58, 130.45], "福岡空港": [33.58, 130.45], "北九州空港": [33.84, 131.03], "佐賀": [33.14, 130.30], "佐賀空港": [33.14, 130.30],
+  "長崎": [32.91, 129.91], "長崎空港": [32.91, 129.91], "対馬空港": [34.28, 129.33], "五島福江空港": [32.66, 128.83],
+  "熊本": [32.83, 130.85], "熊本空港": [32.83, 130.85], "天草飛行場": [32.48, 130.15], "大分": [33.47, 131.73], "大分空港": [33.47, 131.73],
+  "宮崎": [31.87, 131.44], "宮崎空港": [31.87, 131.44], "鹿児島": [31.80, 130.71], "鹿児島空港": [31.80, 130.71], "奄美空港": [28.43, 129.71], "屋久島空港": [30.38, 130.65],
+  "沖縄": [26.19, 127.64], "那覇空港": [26.19, 127.64], "石垣空港": [24.39, 124.24], "宮古空港": [24.78, 125.29],
+  "韓国": [37.56, 126.97], "ソウル": [37.56, 126.97], "仁川国際空港": [37.46, 126.44], "釜山": [35.17, 129.07],
+  "北朝鮮": [39.03, 125.76], "中国": [39.90, 116.40], "北京": [39.90, 116.40], "上海": [31.23, 121.47],
+  "台湾": [25.03, 121.56], "台北": [25.03, 121.56], "桃園国際空港": [25.07, 121.23],
+  "タイ": [13.75, 100.50], "バンコク": [13.75, 100.50], "スワンナプーム国際空港": [13.69, 100.75],
+  "ベトナム": [21.02, 105.83], "フィリピン": [14.59, 120.98], "インドネシア": [-6.20, 106.84], "バリ": [-8.40, 115.18],
+  "マレーシア": [3.13, 101.68], "シンガポール": [1.35, 103.81], "チャンギ国際空港": [1.36, 103.99],
+  "インド": [28.61, 77.20], "ネパール": [27.71, 85.32], "サウジアラビア": [24.71, 46.67], "アラブ首長国連邦": [25.20, 55.27], "ドバイ": [25.20, 55.27], "トルコ": [41.00, 28.97],
+  "フランス": [48.85, 2.35], "パリ": [48.85, 2.35], "シャルル・ド・ゴール空港": [49.00, 2.55],
+  "ドイツ": [52.52, 13.40], "ベルリン": [52.52, 13.40], "フランクフルト": [50.03, 8.56], "イタリア": [41.90, 12.49], "ローマ": [41.90, 12.49],
+  "イギリス": [51.50, -0.12], "ロンドン": [51.50, -0.12], "ヒースロー空港": [51.47, -0.45],
+  "スペイン": [40.41, -3.70], "スウェーデン": [59.32, 18.06], "スイス": [46.94, 7.44], "フィンランド": [60.16, 24.93],
+  "ロシア": [55.75, 37.61], "ウクライナ": [50.45, 30.52], "オランダ": [52.36, 4.90], "ギリシャ": [37.98, 23.72],
+  "アメリカ": [40.71, -74.00], "ニューヨーク": [40.71, -74.00], "ロサンゼルス": [34.05, -118.24], "ハワイ": [21.30, -157.85], "ホノルル": [21.31, -157.92],
+  "カナダ": [43.65, -79.38], "メキシコ": [19.43, -99.13], "ブラジル": [-23.55, -46.63], "アルゼンチン": [-34.60, -58.38],
+  "ペルー": [-12.04, -77.04], "チリ": [-33.44, -70.66], "エジプト": [30.04, 31.23], "ケニア": [-1.29, 36.82], "南アフリカ": [-26.20, 28.04], "モロッコ": [33.57, -7.58],
+  "オーストラリア": [-33.86, 151.20], "シドニー": [-33.86, 151.20], "ニュージーランド": [-36.84, 174.76], "パラオ": [7.51, 134.58]
+};
+
+function initPlaceList() {
+  const names = new Set(Object.keys(coordsDB));
+  countriesData.forEach(c => names.add(c.name));
+  names.forEach(name => {
+    const opt = document.createElement("option");
+    opt.value = name;
+    placeList.appendChild(opt);
+  });
+}
+
+function findCoords(text) {
+  const clean = text.trim();
+  for (const key in coordsDB) {
+    if (clean.includes(key)) return coordsDB[key];
   }
-  .side-panel {
-    display: none;
+  const found = countriesData.find(c => clean.includes(c.name) || clean.includes(c.capital));
+  if (found) {
+    const regionFallback = { "アジア": [22.0, 100.0], "ヨーロッパ": [48.0, 14.0], "アメリカ": [10.0, -75.0], "アフリカ・オセアニア": [-5.0, 35.0] };
+    return regionFallback[found.region];
   }
-  .top-nav-btn {
-    position: static;
-    display: inline-block;
-    margin-bottom: 20px;
-  }
+  return null;
 }
 
+function calcDistanceKm(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+  return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+}
+
+function calculateRoute() {
+  const fromText = depInput.value.trim();
+  const toText = arrInput.value.trim();
+  if (!fromText || !toText) {
+    routeResult.innerHTML = `<div class="route-result-header">出発地と到着地を入力すると、移動距離と往復航空券の目安が自動計算されます</div>`;
+    return;
+  }
+  const c1 = findCoords(fromText);
+  const c2 = findCoords(toText);
+  if (!c1 || !c2) {
+    routeResult.innerHTML = `<div class="route-result-header">「${fromText}」→「${toText}」</div><div class="route-result-detail">候補リストの国名・都市名を入力してください（例：羽田空港、パリ、ニューヨーク）</div>`;
+    return;
+  }
+  const dist = calcDistanceKm(c1.at(0), c1.at(1), c2.at(0), c2.at(1));
+  if (dist < 100) {
+    routeResult.innerHTML = `<div class="route-result-header">${fromText} ⇄ ${toText}（同一エリア・近距離移動）</div><div class="route-result-price">往復 約 12,000円 〜 35,000円（約 $80 〜 $230）</div><div class="route-result-detail">移動距離：約 ${dist.toLocaleString()} km ／ 鉄道・国内線フライト（約1時間〜2時間）</div>`;
+    return;
+  }
+  const basePrice = Math.round((22000 + dist * 16) / 1000) * 1000;
+  const maxPrice = Math.round((basePrice * 1.4) / 1000) * 1000;
+  const usdMin = Math.round(basePrice / 150);
+  const usdMax = Math.round(maxPrice / 150);
+  const hours = Math.max(1.5, Math.round((dist / 800 + 1.5) * 10) / 10);
+  const transit = dist > 10500 ? "乗継1〜2回ルート" : dist > 4500 ? "直行便または乗継1回" : "直行便ルート";
+  routeResult.innerHTML = `<div class="route-result-header">${fromText} ➔ ${toText}（直線距離：約 ${dist.toLocaleString()} km）</div><div class="route-result-price">往復 約 ${basePrice.toLocaleString()}円 〜 ${maxPrice.toLocaleString()}円（約 $${usdMin} 〜 $${usdMax}）</div><div class="route-result-detail">フライト所要時間目安：約 ${hours}時間 ／ ${transit}</div>`;
+}
+
+function openModal(c) {
+  arrInput.value = c.name;
+  calculateRoute();
+  document.getElementById("modalFlag").innerHTML = `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:140px;background:#0f172a;">${c.flag}</div>`;
+  document.getElementById("modalRegion").textContent = c.region;
+  document.getElementById("modalTitle").textContent = c.name;
+  document.getElementById("modalCapital").textContent = `首都：${c.capital}`;
+  document.getElementById("modalOrigin").textContent = c.origin;
+  document.getElementById("modalTrivia").textContent = c.trivia;
+  const c1 = findCoords(depInput.value);
+  const c2 = findCoords(c.name);
+  if (c1 && c2) {
+    const dist = calcDistanceKm(c1.at(0), c1.at(1), c2.at(0), c2.at(1));
+    const basePrice = Math.round((22000 + dist * 16) / 1000) * 1000;
+    const maxPrice = Math.round((basePrice * 1.4) / 1000) * 1000;
+    const hours = Math.max(1.5, Math.round((dist / 800 + 1.5) * 10) / 10);
+    document.getElementById("modalCost").textContent = `${depInput.value} ➔ ${c.name}：往復 約 ${basePrice.toLocaleString()}円 〜 ${maxPrice.toLocaleString()}円`;
+    document.getElementById("modalTime").textContent = `距離：約 ${dist.toLocaleString()} km ／ 所要時間目安：約 ${hours}時間`;
+  }
+  modalOverlay.classList.add("open");
+}
+
+depInput.addEventListener("input", calculateRoute);
+arrInput.addEventListener("input", calculateRoute);
+swapBtn.addEventListener("click", () => {
+  const temp = depInput.value;
+  depInput.value = arrInput.value;
+  arrInput.value = temp;
+  calculateRoute();
+});
+closeBtn.addEventListener("click", () => modalOverlay.classList.remove("open"));
+modalOverlay.addEventListener("click", e => { if (e.target === modalOverlay) modalOverlay.classList.remove("open"); });
+
+filterBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    filterBtns.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentRegion = btn.getAttribute("data-region");
+    renderCards();
+  });
+});
+
+searchInput.addEventListener("input", e => {
+  currentKeyword = e.target.value.trim();
+  renderCards();
+});
+
+// ▼ 履歴バーの開閉・保存・表示処理 ▼
+const historyToggleBtn = document.getElementById("historyToggleBtn");
+const historyBox = document.getElementById("historyBox");
+let routeHistory = JSON.parse(localStorage.getItem("flagRouteHistory") || "[]");
+
+function saveHistory(from, to) {
+  if (!from || !to || from === to) return;
+  const label = `${from} ➔ ${to}`;
+  routeHistory = routeHistory.filter(item => item.label !== label);
+  routeHistory.unshift({ from, to, label });
+  if (routeHistory.length > 10) routeHistory.pop();
+  localStorage.setItem("flagRouteHistory", JSON.stringify(routeHistory));
+  renderHistory();
+}
+
+function renderHistory() {
+  if (!historyToggleBtn || !historyBox) return;
+  const isOpen = historyBox.classList.contains("open");
+  historyToggleBtn.textContent = `🕒 検索履歴（${routeHistory.length}件） ${isOpen ? "▲" : "▼"}`;
+  historyBox.innerHTML = "";
+
+  if (routeHistory.length === 0) {
+    historyBox.innerHTML = `<div style="font-size:12px; color:#94a3b8; padding:4px;">履歴はありません</div>`;
+    return;
+  }
+
+  routeHistory.forEach(item => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "history-chip";
+    btn.textContent = item.label;
+    btn.addEventListener("click", () => {
+      depInput.value = item.from;
+      arrInput.value = item.to;
+      calculateRoute();
+      historyBox.classList.remove("open");
+      renderHistory();
+    });
+    historyBox.appendChild(btn);
+  });
+
+  const clearBtn = document.createElement("button");
+  clearBtn.type = "button";
+  clearBtn.className = "history-clear";
+  clearBtn.textContent = "履歴をすべて削除";
+  clearBtn.addEventListener("click", () => {
+    routeHistory = [];
+    localStorage.removeItem("flagRouteHistory");
+    renderHistory();
+  });
+  historyBox.appendChild(clearBtn);
+}
+
+// 履歴バーをタップクリックしたときの開閉処理
+if (historyToggleBtn && historyBox) {
+  historyToggleBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    historyBox.classList.toggle("open");
+    renderHistory();
+  });
+}
+
+// 入力欄のフォーカス選択＆変更時の履歴保存
+depInput.addEventListener("focus", () => depInput.select());
+arrInput.addEventListener("focus", () => arrInput.select());
+
+depInput.addEventListener("change", () => {
+  if (findCoords(depInput.value) && findCoords(arrInput.value)) {
+    saveHistory(depInput.value.trim(), arrInput.value.trim());
+  }
+});
+
+arrInput.addEventListener("change", () => {
+  if (findCoords(depInput.value) && findCoords(arrInput.value)) {
+    saveHistory(depInput.value.trim(), arrInput.value.trim());
+  }
+});
+
+swapBtn.addEventListener("click", () => {
+  if (findCoords(depInput.value) && findCoords(arrInput.value)) {
+    saveHistory(depInput.value.trim(), arrInput.value.trim());
+  }
+});
+
+// ▼ リアルな航空券相場の計算ロジック ▼
+const routePresets = [
+  { keys: ["日本", "東京", "羽田", "成田", "大阪", "関西", "福岡", "北海道"], to: ["韓国", "ソウル", "釜山", "仁川"], min: 25000, max: 55000, hours: "2〜2.5", transit: "直行便ルート（LCC〜フルサービス）" },
+  { keys: ["日本", "東京", "羽田", "成田", "大阪", "関西", "福岡", "沖縄"], to: ["台湾", "台北", "桃園"], min: 35000, max: 75000, hours: "3.5〜4", transit: "直行便ルート（LCC〜フルサービス）" },
+  { keys: ["日本", "東京", "羽田", "成田", "大阪", "関西"], to: ["タイ", "バンコク", "シンガポール", "ベトナム", "マレーシア", "フィリピン", "インドネシア", "バリ"], min: 55000, max: 120000, hours: "6〜7.5", transit: "直行便または乗継1回" },
+  { keys: ["日本", "東京", "羽田", "成田", "大阪", "関西"], to: ["ハワイ", "ホノルル"], min: 95000, max: 180000, hours: "7〜8.5", transit: "直行便ルート" },
+  { keys: ["日本", "東京", "羽田", "成田", "大阪", "関西"], to: ["アメリカ", "ニューヨーク", "ロサンゼルス", "カナダ"], min: 130000, max: 260000, hours: "10〜14", transit: "直行便または乗継1回" },
+  { keys: ["日本", "東京", "羽田", "成田", "大阪", "関西"], to: ["フランス", "パリ", "イギリス", "ロンドン", "ドイツ", "イタリア", "スペイン", "オランダ", "スイス", "フィンランド", "スウェーデン"], min: 150000, max: 290000, hours: "13〜16", transit: "直行便または乗継1回" },
+  { keys: ["日本", "東京", "羽田", "成田", "大阪", "関西"], to: ["オーストラリア", "シドニー", "ニュージーランド"], min: 100000, max: 190000, hours: "9.5〜11", transit: "直行便または乗継1回" }
+];
+
+function calculateRoute() {
+  const fromText = depInput.value.trim();
+  const toText = arrInput.value.trim();
+  if (!fromText || !toText) {
+    routeResult.innerHTML = `<div class="route-result-header">出発地と到着地を入力すると、移動距離と往復航空券の目安が自動計算されます</div>`;
+    return;
+  }
+  const c1 = findCoords(fromText);
+  const c2 = findCoords(toText);
+  if (!c1 || !c2) {
+    routeResult.innerHTML = `<div class="route-result-header">「${fromText}」→「${toText}」</div><div class="route-result-detail">候補リストの国名・都市名を入力してください（例：羽田空港、パリ、ニューヨーク）</div>`;
+    return;
+  }
+
+  const dist = calcDistanceKm(c1.at(0), c1.at(1), c2.at(0), c2.at(1));
+
+  if (dist < 100) {
+    routeResult.innerHTML = `<div class="route-result-header">${fromText} ⇄ ${toText}（同一エリア・近距離移動）</div><div class="route-result-price">往復 約 10,000円 〜 30,000円（約 $65 〜 $200）</div><div class="route-result-detail">移動距離：約 ${dist.toLocaleString()} km ／ 鉄道・近距離移動（約1時間〜2時間）</div>`;
+    return;
+  }
+
+  const preset = routePresets.find(p =>
+    (p.keys.some(k => fromText.includes(k)) && p.to.some(t => toText.includes(t))) ||
+    (p.keys.some(k => toText.includes(k)) && p.to.some(t => fromText.includes(t)))
+  );
+
+  let basePrice, maxPrice, hoursText, transit;
+
+  if (preset) {
+    basePrice = preset.min;
+    maxPrice = preset.max;
+    hoursText = `約 ${preset.hours} 時間`;
+    transit = preset.transit;
+  } else if (dist <= 1500) {
+    basePrice = Math.round((15000 + dist * 12) / 1000) * 1000;
+    maxPrice = Math.round((basePrice * 1.6) / 1000) * 1000;
+    hoursText = `約 ${Math.max(1.2, Math.round((dist / 700 + 0.8) * 10) / 10)} 時間`;
+    transit = "直行便ルート（国内線・短距離）";
+  } else if (dist <= 5000) {
+    basePrice = Math.round((35000 + dist * 13) / 1000) * 1000;
+    maxPrice = Math.round((basePrice * 1.5) / 1000) * 1000;
+    hoursText = `約 ${Math.round((dist / 800 + 1.2) * 10) / 10} 時間`;
+    transit = "直行便または乗継1回";
+  } else {
+    basePrice = Math.round((70000 + dist * 10.5) / 1000) * 1000;
+    maxPrice = Math.round((basePrice * 1.6) / 1000) * 1000;
+    hoursText = `約 ${Math.round((dist / 820 + 2.0) * 10) / 10} 時間`;
+    transit = dist > 11000 ? "乗継1〜2回ルート" : "直行便または乗継1回";
+  }
+
+  const usdMin = Math.round(basePrice / 150);
+  const usdMax = Math.round(maxPrice / 150);
+
+  routeResult.innerHTML = `<div class="route-result-header">${fromText} ➔ ${toText}（直線距離：約 ${dist.toLocaleString()} km）</div><div class="route-result-price">往復 約 ${basePrice.toLocaleString()}円 〜 ${maxPrice.toLocaleString()}円（約 $${usdMin.toLocaleString()} 〜 $${usdMax.toLocaleString()}）</div><div class="route-result-detail">所要時間目安：${hoursText} ／ ${transit}</div>`;
+}
+// ▼ 初期実行（国旗・候補・履歴・料金） ▼
+initPlaceList();
+renderHistory();
+calculateRoute();
+renderCards();
+
+// ▼ 左右サイドパネル＆ガイドリンクの連動 ▼
+const sideInfoDB = [
+  { keys: ["フランス", "パリ"], title: "🇫🇷 フランス（パリ）", diff: "-8時間（夏 -7時間）", curr: "ユーロ（EUR / €）", season: "5月〜9月", lang: "フランス語", spot: "エッフェル塔＆ルーヴル美術館", food: "クロワッサン＆牛肉の赤ワイン煮込み" },
+  { keys: ["韓国", "ソウル", "釜山"], title: "🇰🇷 韓国（ソウル）", diff: "なし（日本と同じ）", curr: "韓国ウォン（KRW / ₩）", season: "3月〜5月・9月〜11月", lang: "韓国語", spot: "景福宮＆明洞・聖水洞", food: "サムギョプサル＆カンジャンケジャン" },
+  { keys: ["台湾", "台北"], title: "🇹🇼 台湾（台北）", diff: "-1時間", curr: "ニュー台湾ドル（TWD）", season: "10月〜4月", lang: "中国語（繁体字）", spot: "九份＆台北101・士林夜市", food: "小籠包＆魯肉飯・マンゴーかき氷" },
+  { keys: ["タイ", "バンコク"], title: "🇹🇭 タイ（バンコク）", diff: "-2時間", curr: "タイバーツ（THB / ฿）", season: "11月〜2月（乾季）", lang: "タイ語", spot: "ワット・アルン＆アユタヤ遺跡", food: "トムヤムクン＆パッタイ・カオマンガイ" },
+  { keys: ["アメリカ", "ニューヨーク", "ロサンゼルス", "ハワイ"], title: "🇺🇸 アメリカ", diff: "-14〜-19時間", curr: "米ドル（USD / $）", season: "4月〜10月（ハワイは通年）", lang: "英語", spot: "自由の女神＆グランドキャニオン", food: "グルメバーガー＆Tボーンステーキ" },
+  { keys: ["イギリス", "ロンドン"], title: "🇬🇧 イギリス（ロンドン）", diff: "-9時間（夏 -8時間）", curr: "英ポンド（GBP / £）", season: "5月〜9月", lang: "英語", spot: "ビッグ・ベン＆大英博物館", food: "フィッシュ＆チップス・アフタヌーンティー" },
+  { keys: ["イタリア", "ローマ"], title: "🇮🇹 イタリア（ローマ）", diff: "-8時間（夏 -7時間）", curr: "ユーロ（EUR / €）", season: "4月〜6月・9月〜10月", lang: "イタリア語", spot: "コロッセオ＆水の都ヴェネツィア", food: "ナポリピッツァ＆本場カルボナーラ" },
+  { keys: ["オーストラリア", "シドニー"], title: "🇦🇺 オーストラリア", diff: "+1時間（夏 +2時間）", curr: "豪ドル（AUD / A$）", season: "9月〜11月・3月〜5月", lang: "英語", spot: "オペラハウス＆グレートバリアリーフ", food: "オージービーフ＆ミートパイ" },
+  { keys: ["日本", "東京", "大阪", "北海道", "沖縄"], title: "🇯🇵 日本（東京）", diff: "基準時間（UTC+9）", curr: "日本円（JPY / ¥）", season: "3月〜5月・10月〜11月", lang: "日本語", spot: "浅草寺・京都＆富士山", food: "江戸前寿司・ラーメン・和牛" }
+];
+
+function updateSidePanels() {
+  const dest = arrInput.value.trim();
+  const titleEl = document.getElementById("sideCountryTitle");
+  if (!titleEl) return;
+
+  const info = sideInfoDB.find(d => d.keys.some(k => dest.includes(k))) || {
+    title: `✈️ ${dest || "目的地"}`,
+    diff: "現地時間を確認",
+    curr: "現地通貨 / クレジットカード",
+    season: "春〜秋（気候による）",
+    lang: "現地公用語・英語",
+    spot: "歴史建造物＆ローカルマーケット",
+    food: "伝統家庭料理＆ストリートフード"
+  };
+
+  titleEl.textContent = info.title;
+  document.getElementById("sideTimeDiff").textContent = info.diff;
+  document.getElementById("sideCurrency").textContent = info.curr;
+  document.getElementById("sideSeason").textContent = info.season;
+  document.getElementById("sideLang").textContent = info.lang;
+  document.getElementById("sideSpot").textContent = info.spot;
+  document.getElementById("sideFood").textContent = info.food;
+
+  const targetUrl = dest ? `guide.html?dest=${encodeURIComponent(dest)}` : "guide.html";
+  const topBtn = document.getElementById("guideNavBtn");
+  const sideLink = document.getElementById("sideGuideLink");
+  if (topBtn) topBtn.href = targetUrl;
+  if (sideLink) sideLink.href = targetUrl;
+}
+
+arrInput.addEventListener("input", updateSidePanels);
+arrInput.addEventListener("change", updateSidePanels);
+swapBtn.addEventListener("click", () => setTimeout(updateSidePanels, 0));
+updateSidePanels();
