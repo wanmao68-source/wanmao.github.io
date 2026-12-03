@@ -1,1 +1,614 @@
+<!DOCTYPE html>
+<html lang="ja">
 
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRAVEL &amp; GOURMET GUIDE | 世界の観光・グルメ・伝統料理ガイド</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .back-nav-btn {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      background-color: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid #334155;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .back-nav-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .dest-banner {
+      max-width: 780px;
+      margin: 0 auto 24px;
+      padding: 14px 20px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid #38bdf866;
+      border-radius: 14px;
+      font-size: 14px;
+      color: #e2e8f0;
+      display: none;
+    }
+
+    .dest-banner strong {
+      color: var(--accent);
+      font-size: 16px;
+    }
+
+    .guide-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .country-guide-card {
+      background-color: var(--card-bg);
+      border: 1px solid #334155;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.2s ease;
+    }
+
+    .country-guide-card.highlighted {
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.25);
+    }
+
+    .guide-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .guide-flag {
+      font-size: 50px;
+      line-height: 1;
+    }
+
+    .guide-title-group h2 {
+      margin: 0;
+      font-size: 26px;
+    }
+
+    .guide-title-group span {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .guide-tagline {
+      font-size: 13px;
+      color: #cbd5e1;
+      background-color: #0f172a;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid #1e293b;
+    }
+
+    /* 3カラム構成：おすすめの場所・ご当地グルメ・伝統料理 */
+    .guide-three-cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .guide-section {
+      background-color: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .guide-section.spot-sec {
+      border-top: 3px solid #38bdf8;
+    }
+
+    .guide-section.gourmet-sec {
+      border-top: 3px solid #fbbf24;
+    }
+
+    .guide-section.trad-sec {
+      border-top: 3px solid #f43f5e;
+    }
+
+    .guide-section h3 {
+      margin: 0 0 14px;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .spot-sec h3 {
+      color: #38bdf8;
+    }
+
+    .gourmet-sec h3 {
+      color: #fbbf24;
+    }
+
+    .trad-sec h3 {
+      color: #fb7185;
+    }
+
+    .guide-item {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed #1e293b;
+    }
+
+    .guide-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .guide-item-title {
+      font-weight: bold;
+      font-size: 14px;
+      color: #f8fafc;
+      margin-bottom: 4px;
+    }
+
+    .guide-item-desc {
+      font-size: 12.5px;
+      color: #94a3b8;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 960px) {
+      .guide-three-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .back-nav-btn {
+        position: static;
+        display: inline-block;
+        margin-bottom: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a href="index.html" class="back-nav-btn">⬅ 国旗アーカイブへ戻る</a>
+    <div class="header-inner">
+      <p class="subtitle">WORLD TRAVEL &amp; CULINARY GUIDE</p>
+      <h1>世界の観光スポット・グルメ・伝統料理</h1>
+      <p class="description">各国で外せない名所から、人気の最新グルメ、歴史ある伝統料理まで丸ごと案内。</p>
+
+      <div class="dest-banner" id="destBanner"></div>
+
+      <div class="search-box">
+        <input type="text" id="guideSearchInput" placeholder="国名・スポット・料理名で検索（例：パリ、エッフェル塔、サムギョプサル、伝統料理...）">
+      </div>
+
+      <div class="filter-buttons" id="guideFilterBtns">
+        <button class="filter-btn active" data-region="all">すべて（12カ国）</button>
+        <button class="filter-btn" data-region="アジア">アジア</button>
+        <button class="filter-btn" data-region="ヨーロッパ">ヨーロッパ</button>
+        <button class="filter-btn" data-region="アメリカ">アメリカ</button>
+        <button class="filter-btn" data-region="アフリカ・オセアニア">アフリカ・オセアニア</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="guide-container" id="guideContainer"></div>
+  </main>
+
+  <script>
+    const countryMasterGuide = [
+      {
+        country: "フランス",
+        keywords: ["フランス", "パリ", "シャルル・ド・ゴール"],
+        flag: "🇫🇷",
+        region: "ヨーロッパ",
+        tagline: "芸術の都と世界三大料理の美食大国",
+        spots: [
+          { name: "エッフェル塔＆凱旋門", desc: "シャンゼリゼ通りの両端にそびえるパリの象徴。夜のシャンパンフラッシュは必見。" },
+          { name: "ルーヴル美術館", desc: "「モナ・リザ」など人類の宝が集結する世界最大級の美術館。" },
+          { name: "モン・サン・ミシェル", desc: "海上に浮かぶ神秘の修道院。潮の満ち引きで表情を変える世界遺産。" }
+        ],
+        gourmets: [
+          { name: "焼きたてクロワッサン", desc: "発酵バターが香るサクサクの層。地元のブーランジュリー（パン屋）巡りが人気。" },
+          { name: "ガレット（そば粉のクレープ）", desc: "ブルターニュ地方発祥の食事系クレープ。卵・ハム・チーズを包んでシードルと味わう。" },
+          { name: "マカロン＆クレームブリュレ", desc: "カラフルで繊細な口溶けのマカロンと、香ばしいカラメルを割って食べる濃厚スイーツ。" }
+        ],
+        traditions: [
+          { name: "ブッフ・ブルギニョン（牛肉の赤ワイン煮込み）", desc: "ブルゴーニュ産赤ワインで牛肉と野菜を長時間煮込んだ、フランス伝統の家庭・ビストロ料理。" },
+          { name: "ポトフ（Pot-au-feu）", desc: "「火にかけた鍋」を意味する、塊肉と大ぶり野菜をじっくり煮込んだ素朴な伝統鍋料理。" },
+          { name: "ブイヤベース", desc: "マルセイユ発祥の漁師料理。数種類の魚介とサフランの香りが溶け込んだ贅沢なスープ。" }
+        ]
+      },
+      {
+        country: "韓国",
+        keywords: ["韓国", "ソウル", "釜山", "仁川"],
+        flag: "🇰🇷",
+        region: "アジア",
+        tagline: "最新トレンドと辛旨グルメ・王朝文化の街",
+        spots: [
+          { name: "景福宮（キョンボックン）＆北村韓屋村", desc: "朝鮮王朝の正宮と伝統家屋が並ぶ美しい街並み。韓服レンタルでの散策が定番。" },
+          { name: "聖水洞（ソンスドン）＆明洞", desc: "リノベカフェや最新ファッションが集まる聖水と、屋台・コスメ天国の明洞。" },
+          { name: "釜山・甘川文化村", desc: "カラフルな家々が山の斜面に並ぶ、海辺のアートタウン。" }
+        ],
+        gourmets: [
+          { name: "熟成サムギョプサル", desc: "厚切り豚バラ肉をカリッと焼き、サンチュやエゴマの葉、焼きキムチと包む韓国焼肉の王道。" },
+          { name: "カンジャンケジャン", desc: "新鮮なワタリガニを特製醤油ダレに漬け込んだ、とろける旨味の「ご飯泥棒」。" },
+          { name: "屋台トッポッキ＆ホットク", desc: "甘辛いコチュジャン餅と、黒糖ナッツがとろける熱々スイーツ。" }
+        ],
+        traditions: [
+          { name: "参鶏湯（サムゲタン）", desc: "若鶏の中に高麗人参・もち米・なつめ・ニンニクを詰めてじっくり煮込んだ伝統薬膳料理。" },
+          { name: "宮廷トッカルビ＆プルコギ", desc: "かつて王様の食卓（水剌間）に並んだ、特製甘辛醤油ダレで味わう伝統肉料理。" },
+          { name: "ビビンバ（全州ビビンバ）", desc: "五味五色のナムルとコチュジャンを真鍮の器で混ぜ合わせる、韓国食文化の象徴。" }
+        ]
+      },
+      {
+        country: "日本",
+        keywords: ["日本", "東京", "羽田", "成田", "大阪", "関西", "北海道", "沖縄", "福岡"],
+        flag: "🇯🇵",
+        region: "アジア",
+        tagline: "四季の絶景とユネスコ無形文化遺産「和食」",
+        spots: [
+          { name: "京都・伏見稲荷大社＆嵐山", desc: "朱色の千本鳥居と竹林の小径など、千年の都の伝統美を体感できる名所。" },
+          { name: "東京・浅草寺＆渋谷スカイ", desc: "江戸の下町情緒が残る雷門から、未来的な超高層展望台まで新旧の魅力が共存。" },
+          { name: "富士山＆河口湖", desc: "日本の象徴である霊峰富士の絶景と温泉を堪能できる王道エリア。" }
+        ],
+        gourmets: [
+          { name: "ラーメン（醤油・味噌・豚骨）", desc: "地域ごとにスープ・麺・具材が進化した、世界に誇る国民的麺グルメ。" },
+          { name: "和牛焼肉＆鉄板焼き", desc: "きめ細かな霜降りととろける脂の甘みが味わえる黒毛和牛。" },
+          { name: "お好み焼き・たこ焼き", desc: "出汁の効いた生地とソース・マヨネーズが香る関西発祥の鉄板ソウルフード。" }
+        ],
+        traditions: [
+          { name: "江戸前寿司・懐石料理", desc: "旬の魚介と職人の技、季節の彩りを大切にするユネスコ無形文化遺産の伝統和食。" },
+          { name: "天ぷら＆十割そば", desc: "江戸時代から愛される、素材の旨味を衣に閉じ込める揚げ技と香り高い手打ち蕎麦。" },
+          { name: "すき焼き・しゃぶしゃぶ", desc: "薄切り牛肉と季節野菜を割下や出汁で味わう日本の伝統鍋文化。" }
+        ]
+      },
+      {
+        country: "台湾",
+        keywords: ["台湾", "台北", "桃園"],
+        flag: "🇹🇼",
+        region: "アジア",
+        tagline: "ノスタルジックな街並みと夜市食べ歩き天国",
+        spots: [
+          { name: "九份（キュウフン）", desc: "赤提灯が灯る幻想的な石段の街。茶藝館から見下ろす夕暮れの海は絶景。" },
+          { name: "士林夜市＆饒河街観光夜市", desc: "毎晩お祭りのように賑わうナイトマーケット。B級グルメの宝庫。" },
+          { name: "十分（シーフェン）", desc: "線路の上から願い事を書いたランタンを空へ飛ばす感動体験スポット。" }
+        ],
+        gourmets: [
+          { name: "極薄皮の小籠包", desc: "レンゲの上で皮を破ると熱々の肉汁スープが溢れ出す台湾グルメの代表格。" },
+          { name: "大鶏排（ダージーパイ）", desc: "顔より大きいサイズに五香粉のスパイスが効いた、サクサクの巨大唐揚げ。" },
+          { name: "マンゴーかき氷＆タピオカ", desc: "濃厚な完熟マンゴーが山盛りのふわふわ氷と本場の茶葉ドリンク。" }
+        ],
+        traditions: [
+          { name: "魯肉飯（ルーローハン）＆牛肉麺", desc: "八角や醤油でトロトロに煮込んだ豚バラご飯と、牛骨スープの伝統麺料理。" },
+          { name: "佛跳牆（ファッチューチョン）", desc: "干し貝柱やフカヒレ、栗などを壺に入れて長時間蒸し上げる伝統の豪華祝宴スープ。" },
+          { name: "客家小炒（ハッカショウチャオ）", desc: "スルメイカや豚バラ、セロリを香ばしく炒めた、台湾の客家民族に伝わる伝統料理。" }
+        ]
+      },
+      {
+        country: "イタリア",
+        keywords: ["イタリア", "ローマ"],
+        flag: "🇮🇹",
+        region: "ヨーロッパ",
+        tagline: "世界遺産数世界一と陽気な食文化の国",
+        spots: [
+          { name: "ローマ・コロッセオ＆トレビの泉", desc: "古代ローマ帝国の巨大闘技場と、美しい彫刻が施されたバロックの泉。" },
+          { name: "水の都ヴェネツィア", desc: "運河が張り巡らされたロマンチックな街。ゴンドラ遊覧は一生の思い出に。" },
+          { name: "フィレンツェ・ドゥオーモ", desc: "ルネサンス発祥の街にそびえる巨大な赤レンガのドーム大聖堂。" }
+        ],
+        gourmets: [
+          { name: "薪窯ナポリピッツァ", desc: "450度以上の薪窯で90秒で焼き上げる、モチモチ生地のマルゲリータ。" },
+          { name: "イタリアンジェラート", desc: "ピスタチオや濃厚チョコなど、素材本来の味が凝縮された本場の冷菓。" },
+          { name: "パニーニ＆エスプレッソ", desc: "バールのカウンターで立ち飲みする濃厚エスプレッソと生ハムパニーニ。" }
+        ],
+        traditions: [
+          { name: "ローマ三大パスタ（カルボナーラ等）", desc: "生クリームを使わず卵・羊乳チーズ・黒胡椒・塩漬け豚頬肉で作る伝統のレシピ。" },
+          { name: "オッソ・ブーコ＆ミラノ風リゾット", desc: "子牛の骨付きすね肉を白ワインと野菜で煮込んだ、北イタリア・ロンバルディアの郷土料理。" },
+          { name: "ビステッカ・アッラ・フィオレンティーナ", desc: "キアニーナ牛の分厚いTボーンを炭火でレアに焼き上げるフィレンツェ伝統ステーキ。" }
+        ]
+      },
+      {
+        country: "アメリカ",
+        keywords: ["アメリカ", "ニューヨーク", "ロサンゼルス", "ハワイ", "ホノルル"],
+        flag: "🇺🇸",
+        region: "アメリカ",
+        tagline: "圧倒的スケールの大自然と世界の最先端都市",
+        spots: [
+          { name: "ニューヨーク・自由の女神＆タイムズスクエア", desc: "世界の中心と呼ばれるネオン街と、アメリカの自由を象徴するモニュメント。" },
+          { name: "グランドキャニオン国立公園", desc: "地球の歴史を刻む圧倒的スケールの大渓谷。朝日・夕日に染まる絶景。" },
+          { name: "ハワイ・ワイキキビーチ", desc: "透き通る海とダイヤモンドヘッドの絶景が楽しめる王道リゾート。" }
+        ],
+        gourmets: [
+          { name: "本格グルメバーガー", desc: "肉汁溢れる100%ビーフパティと濃厚チェダーチーズのダイナミックな本場の味。" },
+          { name: "ハワイアン・ポケボウル", desc: "新鮮なマグロを醤油・ごま油・海藻と和えてご飯に乗せたローカルフード。" },
+          { name: "NYチーズケーキ＆パンケーキ", desc: "濃厚でクリーミーなベイクドチーズケーキとホイップたっぷりの朝食パンケーキ。" }
+        ],
+        traditions: [
+          { name: "テキサス・スモークBBQ（ブリスケット）", desc: "牛肩バラ肉を薪の煙で10時間以上低温燻製してホロホロに仕上げる南部伝統料理。" },
+          { name: "ガンボ＆ジャンバラヤ", desc: "フランス・スペイン・アフリカの食文化が融合したルイジアナ州ニューオーリンズの伝統郷土料理。" },
+          { name: "ニューイングランド・クラムチャウダー", desc: "あさりの旨味と生クリーム・ベーコンが溶け合う、アメリカ東海岸の伝統スープ。" }
+        ]
+      },
+      {
+        country: "タイ",
+        keywords: ["タイ", "バンコク", "スワンナプーム"],
+        flag: "🇹🇭",
+        region: "アジア",
+        tagline: "黄金の寺院とハーブ香るスパイシー美食",
+        spots: [
+          { name: "ワット・アルン（暁の寺）", desc: "チャオプラヤー川沿いに輝く美しい仏塔。ライトアップされた夜景も圧巻。" },
+          { name: "アユタヤ遺跡群", desc: "木の根に包まれた仏頭など、かつての王朝の栄華を伝える世界遺産。" },
+          { name: "プーケット＆ピピ島", desc: "透明度の高いエメラルドグリーンの海が広がる南国リゾート。" }
+        ],
+        gourmets: [
+          { name: "パッタイ（タイ風焼きそば）", desc: "米粉の平打ち麺をエビや卵と甘酸っぱいタマリンドソースで炒めた人気飯。" },
+          { name: "ガパオライス＆カオマンガイ", desc: "バジル香る鶏ひき肉炒めと、鶏の旨味が染み込んだジャスミンライス。" },
+          { name: "マンゴースティッキーライス", desc: "甘い完熟マンゴーとココナッツミルクで炊いたもち米を合わせる定番スイーツ。" }
+        ],
+        traditions: [
+          { name: "トムヤムクン", desc: "エビの旨味にレモングラスやこぶみかんの葉の爽やかな酸味・辛味が絡む世界三大スープ。" },
+          { name: "マッサマンカレー", desc: "世界一美味しい料理にも選ばれた、シナモンやカルダモンが香る濃厚で甘い伝統カレー。" },
+          { name: "ソムタム（青パパイヤのサラダ）", desc: "シャキシャキの青パパイヤをライム・ナンプラー・唐辛子と臼で叩き和えるイサーン地方の伝統料理。" }
+        ]
+      },
+      {
+        country: "イギリス",
+        keywords: ["イギリス", "ロンドン", "ヒースロー"],
+        flag: "🇬🇧",
+        region: "ヨーロッパ",
+        tagline: "王室の伝統とパブ・ティー文化が息づく国",
+        spots: [
+          { name: "ビッグ・ベン＆ウェストミンスター宮殿", desc: "テムズ川沿いに佇むゴシック建築の時計塔。ロンドン観光の象徴。" },
+          { name: "大英博物館", desc: "世界中の貴重な歴史遺産が無料で鑑賞できる世界最高峰の博物館。" },
+          { name: "コッツウォルズ地方", desc: "蜂蜜色の石造りの家々が並ぶ、絵本のように美しいイギリスの田園風景。" }
+        ],
+        gourmets: [
+          { name: "フィッシュ＆チップス", desc: "外はサクサク、中はふわふわの白身魚フライにモルトビネガーをかけて味わう名物。" },
+          { name: "バラ・マーケットのストリートフード", desc: "ロンドン最古の食品市場で味わう、焼きたてパイやチーズサンド。" },
+          { name: "スコーン＆クロテッドクリーム", desc: "濃厚なクロテッドクリームとジャムをたっぷり塗って味わう英国ティータイムの主役。" }
+        ],
+        traditions: [
+          { name: "サンデーロースト＆ヨークシャープディング", desc: "日曜日の家族団らんに欠かせない、ジューシーなローストビーフと伝統の焼き菓子。" },
+          { name: "アフタヌーンティー", desc: "19世紀の貴族文化から始まった、3段スタンドの軽食と紅茶を楽しむ伝統習慣。" },
+          { name: "シェパーズパイ＆イングリッシュブレックファスト", desc: "マッシュポテトを乗せて焼く羊飼いのパイと、ソーセージ・豆・卵が並ぶ伝統朝食。" }
+        ]
+      },
+      {
+        country: "スペイン",
+        keywords: ["スペイン", "マドリード", "バルセロナ"],
+        flag: "🇪🇸",
+        region: "ヨーロッパ",
+        tagline: "情熱の建築芸術とバル巡りの美食王国",
+        spots: [
+          { name: "サグラダ・ファミリア", desc: "天才建築家ガウディが手掛けた、光と彫刻が織りなすバルセロナの奇跡の聖堂。" },
+          { name: "アルハンブラ宮殿", desc: "イスラム建築の最高傑作と称される、精緻な装飾と庭園が美しい宮殿。" },
+          { name: "プラド美術館", desc: "ベラスケスやゴヤなどスペイン絵画の傑作が集まる世界屈指の美術館。" }
+        ],
+        gourmets: [
+          { name: "バルのタパス＆ピンチョス", desc: "一口サイズの小皿料理をワインやビールと一緒にハシゴ酒するスペイン流の楽しみ。" },
+          { name: "イベリコ豚の生ハム（ハモン・イベリコ）", desc: "どんぐりを食べて育った最高級黒豚の、口の中でとろける芳醇な生ハム。" },
+          { name: "チュロス・コン・チョコラテ", desc: "揚げたてのサクサクチュロスを濃厚なホットチョコレートに浸して食べる定番朝食。" }
+        ],
+        traditions: [
+          { name: "バレンシア風パエリア", desc: "サフランで黄金色に炊き上げたお米に魚介や鶏肉・ウサギ肉の旨味が染み込む伝統鍋料理。" },
+          { name: "ガスパチョ", desc: "完熟トマトやパプリカ、オリーブオイルを冷製スープにしたアンダルシア地方の伝統料理。" },
+          { name: "トルティージャ（スペイン風オムレツ）", desc: "じゃがいもと卵を厚焼きにした、どの家庭やバルでも愛される国民的伝統料理。" }
+        ]
+      },
+      {
+        country: "ベトナム",
+        keywords: ["ベトナム", "ハノイ", "ホーチミン"],
+        flag: "🇻🇳",
+        region: "アジア",
+        tagline: "ランタン灯る古都とヘルシーな米粉・ハーブ料理",
+        spots: [
+          { name: "ホイアン旧市街", desc: "カラフルなランタンが夜空と川面を彩る、世界遺産のノスタルジックな港町。" },
+          { name: "ハロン湾", desc: "大小2,000以上の奇岩がエメラルドの海に浮かぶ「海の桂林」と呼ばれる絶景。" },
+          { name: "ホーチミン・ベンタイン市場", desc: "活気あふれるローカル市場とフランス統治時代の美しいコロニアル建築群。" }
+        ],
+        gourmets: [
+          { name: "バインミー", desc: "サクッと軽いフランスパンにレバーパテ、なます、チャーシュー、香草を挟んだ絶品サンド。" },
+          { name: "ベトナムコーヒー（エッグコーヒー）", desc: "深煎りコーヒーに練乳やふわふわの卵黄クリームを合わせた濃厚スイーツドリンク。" },
+          { name: "チェー（ベトナム風ぜんざい）", desc: "豆やタピオカ、フルーツにココナッツミルクをかけたカラフルなローカル甘味。" }
+        ],
+        traditions: [
+          { name: "フォー（牛・鶏の米粉麺）", desc: "牛骨や鶏ガラを長時間煮込んだ透明で奥深い出汁に、ライムとハーブを絞る国民的伝統麺。" },
+          { name: "ゴイ・クオン（生春巻き）", desc: "ライスペーパーで海老・豚肉・野菜・ビーフンを巻き、甘辛いピーナッツ味噌ダレで味わう伝統料理。" },
+          { name: "ブンチャー", desc: "炭火で香ばしく焼いた豚つくねとバラ肉を、甘酸っぱい特製つけ汁と米麺で食べるハノイ伝統料理。" }
+        ]
+      },
+      {
+        country: "オーストラリア",
+        keywords: ["オーストラリア", "シドニー"],
+        flag: "🇦🇺",
+        region: "アフリカ・オセアニア",
+        tagline: "雄大な世界遺産と洗練されたカフェ文化",
+        spots: [
+          { name: "シドニー・オペラハウス", desc: "ヨットの帆のような独創的な白い屋根が美しい、20世紀を代表する世界遺産建築。" },
+          { name: "ウルル（エアーズロック）", desc: "大地にそびえる世界最大級の一枚岩。朝日や夕日で赤く輝く神秘の聖地。" },
+          { name: "グレート・バリア・リーフ", desc: "宇宙からも見える世界最大のサンゴ礁。ダイビングやクルーズの天国。" }
+        ],
+        gourmets: [
+          { name: "フラットホワイト", desc: "きめ細かなスチームミルクと濃厚エスプレッソが溶け合う、オセアニア発祥のカフェ定番。" },
+          { name: "スマッシュドアボカドトースト", desc: "サワードウパンに新鮮なアボカドとポーチドエッグを乗せたおしゃれなカフェ朝食。" },
+          { name: "フレッシュオイスター＆シーフード", desc: "南半球の冷たい海で育った濃厚なシドニーロックオイスター（生牡蠣）。" }
+        ],
+        traditions: [
+          { name: "オージービーフ・ステーキ", desc: "広大な牧草地でのびのび育った赤身肉の旨味が濃い伝統のグリルステーキ。" },
+          { name: "ミートパイ", desc: "サクサクのパイ生地の中に濃厚なグレービーソースと牛肉が詰まった国民的伝統食。" },
+          { name: "ラミントン＆パブロバ", desc: "スポンジにチョコとココナッツをまぶしたラミントンや、メレンゲにフルーツを飾る伝統菓子。" }
+        ]
+      },
+      {
+        country: "トルコ",
+        keywords: ["トルコ", "イスタンブール"],
+        flag: "🇹🇷",
+        region: "アジア",
+        tagline: "東西文明の交差点と世界三大料理の美食",
+        spots: [
+          { name: "カッパドキアの奇岩群＆気球ツアー", desc: "キノコ型の奇岩が広がる大地の上空を、無数の熱気球が舞う幻想的な絶景。" },
+          { name: "アヤソフィア＆ブルーモスク", desc: "イスタンブールの歴史地区にそびえる、ビザンティンとイスラム建築の壮麗なモスク。" },
+          { name: "パムッカレの石灰棚", desc: "純白の棚田にコバルトブルーの温泉水が溜まる「綿の城」と呼ばれる世界遺産。" }
+        ],
+        gourmets: [
+          { name: "サバサンド（バルック・エキメック）", desc: "イスタンブールのガラタ橋名物。香ばしく焼いたサバと玉ねぎをパンに挟みレモンを絞る。" },
+          { name: "ドンドゥルマ（伸びるトルコアイス）", desc: "山羊のミルクとランの球根粉で作る、粘り気と濃厚なコクが特徴のアイス。" },
+          { name: "チャイ＆トルココーヒー", desc: "チューリップ型のグラスで飲む香り高い紅茶と、占いにも使われる濃厚な伝統コーヒー。" }
+        ],
+        traditions: [
+          { name: "ケバブ（ドネルケバブ・イスケンデルケバブ）", desc: "スパイスでマリネした羊肉や牛肉をじっくり回転焼きにする、オスマン帝国時代からの伝統肉料理。" },
+          { name: "マントゥ（トルコ風水餃子）", desc: "極小の餃子にガーリックヨーグルトと溶かしバター・スパイスをかけるアナトリアの伝統料理。" },
+          { name: "バクラヴァ", desc: "何十層もの薄いパイ生地にピスタチオを挟み甘いシロップをかけた、オスマン宮廷発祥の伝統菓子。" }
+        ]
+      }
+    ];
+
+    const guideContainer = document.getElementById("guideContainer");
+    const guideSearchInput = document.getElementById("guideSearchInput");
+    const guideFilterBtns = document.querySelectorAll("#guideFilterBtns .filter-btn");
+    const destBanner = document.getElementById("destBanner");
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const targetDest = urlParams.get("dest") || "";
+
+    let currentRegion = "all";
+    let currentKeyword = "";
+
+    if (targetDest) {
+      const matchedIndex = countryMasterGuide.findIndex(g =>
+        g.keywords.some(k => targetDest.includes(k)) || targetDest.includes(g.country)
+      );
+      if (matchedIndex !== -1) {
+        const [matchedCountry] = countryMasterGuide.splice(matchedIndex, 1);
+        matchedCountry.isTarget = true;
+        countryMasterGuide.unshift(matchedCountry);
+
+        destBanner.style.display = "block";
+        destBanner.innerHTML = `✈️ 選択中の目的地「<strong>${targetDest}</strong>」に合わせて、<strong>${matchedCountry.flag} ${matchedCountry.country}</strong> のおすすめスポット・グルメ・伝統料理を一番上に表示しています！`;
+      }
+    }
+
+    function renderGuides() {
+      guideContainer.innerHTML = "";
+      const filtered = countryMasterGuide.filter(g => {
+        const matchRegion = currentRegion === "all" || g.region === currentRegion;
+        const textPool = [
+          g.country,
+          g.tagline,
+          ...g.keywords,
+          ...g.spots.map(s => s.name + s.desc),
+          ...g.gourmets.map(f => f.name + f.desc),
+          ...g.traditions.map(t => t.name + t.desc)
+        ].join(" ").toLowerCase();
+        const matchKeyword = !currentKeyword || textPool.includes(currentKeyword.toLowerCase());
+        return matchRegion && matchKeyword;
+      });
+
+      if (filtered.length === 0) {
+        guideContainer.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:40px;">該当する国・スポット・料理が見つかりませんでした。別のキーワードでお試しください。</div>`;
+        return;
+      }
+
+      filtered.forEach(g => {
+        const card = document.createElement("div");
+        card.className = "country-guide-card" + (g.isTarget ? " highlighted" : "");
+
+        const spotsHTML = g.spots.map(s => `
+          <div class="guide-item">
+            <div class="guide-item-title">📍 ${s.name}</div>
+            <p class="guide-item-desc">${s.desc}</p>
+          </div>
+        `).join("");
+
+        const gourmetsHTML = g.gourmets.map(f => `
+          <div class="guide-item">
+            <div class="guide-item-title">🍴 ${f.name}</div>
+            <p class="guide-item-desc">${f.desc}</p>
+          </div>
+        `).join("");
+
+        const traditionsHTML = g.traditions.map(t => `
+          <div class="guide-item">
+            <div class="guide-item-title">👑 ${t.name}</div>
+            <p class="guide-item-desc">${t.desc}</p>
+          </div>
+        `).join("");
+
+        card.innerHTML = `
+          <div class="guide-card-header">
+            <div class="header-left">
+              <div class="guide-flag">${g.flag}</div>
+              <div class="guide-title-group">
+                <span>${g.region}${g.isTarget ? " ・ 選択中の目的地" : ""}</span>
+                <h2>${g.country}</h2>
+              </div>
+            </div>
+            <div class="guide-tagline">✨ ${g.tagline}</div>
+          </div>
+
+          <div class="guide-three-cols">
+            <div class="guide-section spot-sec">
+              <h3>🏛️ おすすめの場所（名所・絶景）</h3>
+              ${spotsHTML}
+            </div>
+            <div class="guide-section gourmet-sec">
+              <h3>🍽️ ご当地グルメ・人気メニュー</h3>
+              ${gourmetsHTML}
+            </div>
+            <div class="guide-section trad-sec">
+              <h3>🍲 歴史ある伝統料理</h3>
+              ${traditionsHTML}
+            </div>
+          </div>
+        `;
+        guideContainer.appendChild(card);
+      });
+    }
+
+    guideSearchInput.addEventListener("input", (e) => {
+      currentKeyword = e.target.value.trim(); renderGuides();
+    });
+
+    guideFilterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        guideFilterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentRegion = btn.dataset.region;
+        renderGuides();
+      });
+    });
+
+    renderGuides();
+  </script>
+</body>
+
+</html>
