@@ -1,43 +1,149 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>サンプルページ</title>
-  <style>
-    body {
-      font-family: sans-serif;
-      max-width: 800px;
-      margin: 40px auto;
-      padding: 0 16px;
-      line-height: 1.6;
-    }
-    h1 {
-      color: #222;
-    }
-    a {
-      color: #0066cc;
-    }
-  </style>
+  <title>WORLD FLAG ARCHIVE | 世界の国旗と物語</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <header>
-    <h1>こんにちは、世界！</h1>
-    <p>これはシンプルな <code>index.html</code> のサンプルです。</p>
+    <div class="globe-bg" aria-hidden="true">
+      <div class="globe-sphere">
+        <svg class="globe-continents" viewBox="0 0 800 400" preserveAspectRatio="none">
+          <g fill="#34d399" opacity="0.85">
+            <path d="M60,80 Q110,60 150,90 T190,140 Q150,180 110,160 T60,120 Z" />
+            <path d="M140,210 Q180,200 200,250 T170,330 Q140,340 130,290 Z" />
+            <path d="M320,70 Q380,50 430,80 T460,140 Q410,170 360,150 T310,110 Z" />
+            <path d="M350,170 Q400,160 420,220 T390,310 Q350,320 340,260 Z" />
+            <path d="M480,90 Q560,60 640,90 T690,160 Q620,200 540,180 T470,130 Z" />
+            <path d="M630,240 Q680,230 700,270 T660,310 Q620,300 620,270 Z" />
+          </g>
+          <g fill="#34d399" opacity="0.85" transform="translate(400,0)">
+            <path d="M60,80 Q110,60 150,90 T190,140 Q150,180 110,160 T60,120 Z" />
+            <path d="M140,210 Q180,200 200,250 T170,330 Q140,340 130,290 Z" />
+            <path d="M320,70 Q380,50 430,80 T460,140 Q410,170 360,150 T310,110 Z" />
+            <path d="M350,170 Q400,160 420,220 T390,310 Q350,320 340,260 Z" />
+          </g>
+        </svg>
+      </div>
+      <div class="globe-orbit"><span class="orbit-plane">✈️</span></div>
+    </div>
+
+    <a href="guide.html" id="guideNavBtn" class="top-nav-btn">✈️ 観光おすすめグルメガイド ✈️ ➔</a>
+
+    <div class="header-layout">
+      <!-- 左サイドパネル：現地トラベル情報 -->
+      <aside class="side-panel left-panel" id="leftSidePanel">
+        <div class="side-badge">🌍 DESTINATION INFO</div>
+        <h3 id="sideCountryTitle">🇫🇷 フランス（パリ）</h3>
+        <div class="side-stat"><span>時差（日本比）</span><strong id="sideTimeDiff">-8時間（夏 -7時間）</strong></div>
+        <div class="side-stat"><span>通貨</span><strong id="sideCurrency">ユーロ（EUR / €）</strong></div>
+        <div class="side-stat"><span>ベストシーズン</span><strong id="sideSeason">5月〜9月</strong></div>
+        <div class="side-stat"><span>公用語</span><strong id="sideLang">フランス語</strong></div>
+      </aside>
+
+      <!-- 中央メイン（ルート検索・国旗検索） -->
+      <div class="header-inner">
+        <p class="subtitle">WORLD FLAG ARCHIVE</p>
+        <h1>世界の国旗と物語</h1>
+        <p class="description">国旗のデザインに隠された意味や、その国の深い文化・豆知識を探索しよう。</p>
+
+        <div class="route-planner">
+          <div class="route-inputs">
+            <div class="route-row">
+              <span class="badge dep">出発</span>
+              <input type="text" id="depInput" list="placeList" value="日本（東京）" placeholder="出発する国・都市を入力...">
+            </div>
+            <div class="route-row">
+              <span class="badge arr">到着</span>
+              <input type="text" id="arrInput" list="placeList" value="フランス（パリ）" placeholder="到着する国・都市を入力...">
+            </div>
+          </div>
+          <button class="swap-btn" id="swapBtn" title="出発と到着を入れ替え">⇅</button>
+        </div>
+
+        <datalist id="placeList"></datalist>
+
+        <div class="route-result" id="routeResult"></div>
+
+        <div class="history-wrapper">
+          <button class="history-toggle-btn" id="historyToggleBtn">🕒 検索履歴（0件） ▼</button>
+          <div class="history-box" id="historyBox"></div>
+        </div>
+
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="国名・首都・キーワードで検索（例：日本、太陽、十字、ライオン...）">
+        </div>
+        <p class="count-text" id="countText"></p>
+
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-region="all">すべて</button>
+          <button class="filter-btn" data-region="アジア">アジア</button>
+          <button class="filter-btn" data-region="ヨーロッパ">ヨーロッパ</button>
+          <button class="filter-btn" data-region="アメリカ">アメリカ</button>
+          <button class="filter-btn" data-region="アフリカ・オセアニア">アフリカ・オセアニア</button>
+        </div>
+      </div>
+
+      <!-- 右サイドパネル：おすすめスポット＆グルメ速報 -->
+      <aside class="side-panel right-panel" id="rightSidePanel">
+        <div class="side-badge">✨ PICK UP GUIDE</div>
+        <h3>必見スポット＆グルメ</h3>
+        <div class="side-pick-item">
+          <span class="pick-tag">🏛️ 名所</span>
+          <strong id="sideSpot">エッフェル塔＆ルーヴル美術館</strong>
+        </div>
+        <div class="side-pick-item">
+          <span class="pick-tag">🍽️ グルメ</span>
+          <strong id="sideFood">焼きたてクロワッサン＆赤ワイン煮込み</strong>
+        </div>
+        <a href="guide.html" id="sideGuideLink" class="side-more-btn">詳しく見る ➔</a>
+      </aside>
+    </div>
   </header>
 
   <main>
-    <h2>見出し</h2>
-    <p>段落テキストをここに書きます。</p>
-    <ul>
-      <li>項目 1</li>
-      <li>項目 2</li>
-    </ul>
-    <p><a href="https://example.com">外部リンクの例</a></p>
+    <div class="flag-grid" id="flagGrid"></div>
   </main>
 
-  <footer>
-    <p>&copy; 2026 サンプルサイト</p>
-  </footer>
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content">
+      <button class="close-btn" id="closeBtn">&times;</button>
+      <div class="modal-flag-box" id="modalFlag"></div>
+      <div class="modal-body">
+        <span class="modal-region" id="modalRegion"></span>
+        <h2 id="modalTitle"></h2>
+        <p class="modal-capital" id="modalCapital"></p>
+
+        <!-- その国の風景・観光イメージ写真 -->
+        <div class="modal-photo-box" id="modalPhotoBox" style="display:none;">
+          <img id="modalPhoto" src="" alt="現地の風景">
+          <span class="modal-photo-caption" id="modalPhotoCaption"></span>
+        </div>
+
+        <div class="info-box">
+          <h3>国旗デザインの由来</h3>
+          <p id="modalOrigin"></p>
+        </div>
+
+        <div class="info-box">
+          <h3>知ると面白い！深い豆知識</h3>
+          <p id="modalTrivia"></p>
+        </div>
+
+        <div class="info-box travel-box">
+          <h3>✈️ 現在の出発地からの渡航目安（往復）</h3>
+          <p class="travel-cost" id="modalCost"></p>
+          <p class="travel-time" id="modalTime"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
+
 </html>
