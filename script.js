@@ -462,7 +462,6 @@ swapBtn.addEventListener("click", () => {
     saveHistory(depInput.value.trim(), arrInput.value.trim());
   }
 });
-
 // ▼ リアルな航空券相場の計算ロジック 
 const routePresets = [
   { keys: ["日本", "東京", "羽田", "成田", "大阪", "関西", "福岡", "北海道"], to: ["韓国", "ソウル", "釜山", "仁川"], min: 25000, max: 55000, hours: "2〜2.5", transit: "直行便ルート（LCC〜フルサービス）" },
