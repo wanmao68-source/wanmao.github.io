@@ -48,13 +48,11 @@ header {
   transition: all 0.2s ease;
   z-index: 10;
 }
-
 .top-nav-btn:hover {
   background-color: #0284c7;
   color: #ffffff;
   transform: translateY(-2px);
 }
-
 .globe-bg {
   position: absolute;
   top: -10px;
