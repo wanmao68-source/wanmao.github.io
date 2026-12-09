@@ -759,3 +759,168 @@ header h1 {
   }
 }
 
+.orbit-plane {
+  display: inline-block;
+  animation: planeFlyRight 7s linear infinite !important;
+}
+
+@keyframes planeFlyRight {
+  0% {
+    transform: translateX(-220px) translateY(35px) rotate(35deg) scale(0.85);
+    opacity: 0.4;
+  }
+  25% {
+    transform: translateX(-110px) translateY(8px) rotate(42deg) scale(1.05);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateX(0px) translateY(-10px) rotate(48deg) scale(1.2);
+    opacity: 1;
+  }
+  75% {
+    transform: translateX(110px) translateY(8px) rotate(54deg) scale(1.05);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(220px) translateY(35px) rotate(60deg) scale(0.85);
+    opacity: 0.4;
+  }
+}
+
+/* スマホ・タブレット画面でのレイアウト最適化 */
+@media (max-width: 600px) {
+  body {
+    padding: 0 12px 40px !important;
+  }
+
+  header {
+    padding: 28px 0 28px !important;
+  }
+
+  header h1 {
+    font-size: 24px !important;
+  }
+
+  .description {
+    font-size: 13px !important;
+    margin-bottom: 20px !important;
+  }
+
+  /* スマホでは地球儀と軌道を画面幅に収めてはみ出しを防止 */
+  .globe-bg {
+    width: 260px !important;
+    height: 260px !important;
+    top: 10px !important;
+    opacity: 0.55 !important;
+  }
+
+  .globe-orbit {
+    width: 310px !important;
+    height: 110px !important;
+    margin-top: -55px !important;
+    margin-left: -155px !important;
+  }
+
+  @keyframes planeFlyRight {
+    0% {
+      transform: translateX(-140px) translateY(22px) rotate(35deg) scale(0.75);
+      opacity: 0.4;
+    }
+    50% {
+      transform: translateX(0px) translateY(-6px) rotate(48deg) scale(1.0);
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(140px) translateY(22px) rotate(60deg) scale(0.75);
+      opacity: 0.4;
+    }
+  }
+
+  /* ルート検索ボックスをスマホでも押しやすく */
+  .route-planner {
+    padding: 10px 12px !important;
+    gap: 8px !important;
+  }
+
+  .route-row {
+    padding: 6px 10px !important;
+  }
+
+  .route-row input {
+    font-size: 13px !important;
+  }
+
+  .route-result-price {
+    font-size: 17px !important;
+  }
+
+  /* 国旗カードをスマホでは2列（横並び）にして見やすく */
+  .flag-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  .flag-card {
+    padding: 10px !important;
+  }
+
+  .flag-card .flag-box {
+    height: 95px !important;
+    font-size: 62px !important;
+  }
+
+  .flag-card h2 {
+    font-size: 14px !important;
+  }
+
+  /* モーダル画面の余白・サイズ調整 */
+  .modal-content {
+    max-height: 88vh !important;
+    border-radius: 16px !important;
+  }
+
+  .modal-content .modal-flag-box {
+    height: 150px !important;
+  }
+
+  .modal-body {
+    padding: 16px !important;
+  }
+
+  .modal-body h2 {
+    font-size: 22px !important;
+  }
+
+  .modal-photo-box img {
+    height: 160px !important;
+  }
+}
+
+  .modal-body h2 {
+    font-size: 22px !important;
+  }
+
+  .modal-photo-box img {
+    height: 160px !important;
+  }
+.sp-label {
+  display: none;
+}
+@media screen and (max-width: 768px) {
+  header {
+    padding-top: 42px !important;
+  }
+
+  body header a#guideNavBtn.top-nav-btn {
+    position: absolute !important;
+    top: 8px !important;
+    right: 8px !important;
+    margin: 0 !important;
+    font-size: 9px !important;
+    padding: 4px 8px !important;
+    border-radius: 999px !important;
+    line-height: 1 !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap !important;
+  }
+}
